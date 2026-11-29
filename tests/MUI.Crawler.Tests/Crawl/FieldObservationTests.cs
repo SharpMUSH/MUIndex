@@ -162,6 +162,24 @@ public class FieldObservationTests
         await Assert.That(Value(observed, "PORT", FieldSource.Mssp)).IsEqualTo("3010");
     }
 
+    /// <summary>
+    /// A declared value is stored as its words, never with the colour it was painted in.
+    /// </summary>
+    /// <remarks>
+    /// <c>210.59.236.38:5500</c> declares <c>NAME</c> as four characters, each wrapped in its own SGR
+    /// pair. The listed name was already read through <c>MsspDefaults.MeaningfulName</c>, which
+    /// strips them; the field row beside it was not, and the page showed raw <c>ESC[1;32m</c>.
+    /// </remarks>
+    [Test]
+    public async Task AColouredValueIsStoredAsItsWords()
+    {
+        var observed = FieldObservations.From(Probes.Answered(
+            mssp: Probes.Mssp(
+                ("NAME", "\u001b[1;32m時\u001b[0m\u001b[0;32m空\u001b[0m\u001b[1;32m幻\u001b[0m\u001b[0;32m境\u001b[0m"))));
+
+        await Assert.That(Value(observed, "NAME", FieldSource.Mssp)).IsEqualTo("時空幻境");
+    }
+
     [Test]
     public async Task ACapabilityCarryingAPortKeepsItsValueAndABareYesDoesNot()
     {

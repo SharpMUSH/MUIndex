@@ -244,6 +244,40 @@ public class ProbeSessionTests
     }
 
     /// <summary>
+    /// The same session with nothing set by hand: the report proves UTF-8 on its own and is read so.
+    /// </summary>
+    /// <remarks>
+    /// Measured at <c>210.59.236.38:5500</c> on 2026-11-29, a Big5 screen and a UTF-8 <c>NAME</c> with
+    /// no <c>CHARSET-MSSP</c>: the name was listed as its bytes read as Latin-1.
+    /// </remarks>
+    [Test]
+    public async Task AReportInUtf8BesideABig5ScreenNeedsNoOverride()
+    {
+        var welcome = Encoding.Latin1.GetString(
+            new byte[] { 0xC5, 0x77, 0xAA, 0xEF, 0xA8, 0xD3, 0xA8, 0xEC });
+
+        const string name = "\u6642\u7A7A\u5E7B\u5883";
+
+        await using var game = new FakeGame
+        {
+            AnnouncesMssp = true,
+            MsspPlayers = 4,
+            MsspExtras = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+            {
+                ["DESCRIPTION"] = name,
+            },
+            Banner = $"----====   {welcome}  ====----\r\n",
+            BannerTail = "Enter your name: ",
+        };
+
+        var result = await new TelnetProbe(Fast()).ProbeAsync(game.Target);
+
+        await Assert.That(result.Outcome).IsEqualTo(ProbeOutcome.Answered);
+        await Assert.That(result.CharsetSource).IsEqualTo(WireCharset.Undetermined);
+        await Assert.That(MsspReport.Last(result.Mssp, "DESCRIPTION")).IsEqualTo("時空幻境");
+    }
+
+    /// <summary>
     /// The report is decoded from its bytes, not taken as the telnet library already decoded them.
     /// </summary>
     /// <remarks>

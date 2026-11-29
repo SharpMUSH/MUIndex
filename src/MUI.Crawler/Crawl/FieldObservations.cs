@@ -3,6 +3,8 @@ using MUI.Catalog.Persistence;
 using MUI.Crawl;
 using MUI.Discovery;
 
+using MarkupString.Ansi;
+
 namespace MUI.Crawler;
 
 /// <summary>
@@ -322,7 +324,12 @@ public static class FieldObservations
             }
 
             var name = variable.Trim();
-            var value = values[^1].Trim();
+
+            // Colour is not part of a value: a game that paints its NAME in SGR codes means the
+            // words, and a raw ESC in a field is unreadable on every surface that shows one. The
+            // same reading MsspDefaults.MeaningfulName gives the listed name, so the field row and
+            // the game's name can no longer disagree about what the game is called.
+            var value = AnsiEscapeParser.Parse(values[^1]).ToPlainText().Trim();
 
             if (CapabilityFields.Canonical(name) is { } capability)
             {
