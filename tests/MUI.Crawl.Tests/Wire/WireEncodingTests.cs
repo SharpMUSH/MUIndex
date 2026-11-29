@@ -250,6 +250,51 @@ public class WireEncodingTests
     }
 
     /// <summary>
+    /// A report whose own bytes prove UTF-8 is read as UTF-8 when the screen's do not, with no
+    /// override and without moving the screen.
+    /// </summary>
+    /// <remarks>
+    /// <c>210.59.236.38:5500</c> on 2026-11-29: a Big5 screen, a UTF-8 report, and nobody had set
+    /// <c>CHARSET-MSSP</c>. Its name <c>時空幻境</c> was read as Latin-1 and listed under the slug
+    /// <c>ae-c-a-a</c>.
+    /// </remarks>
+    [Test]
+    public async Task AReportThatProvesUtf8IsReadAsUtf8BesideABig5Screen()
+    {
+        var reading = WireEncoding.Read([DoomScreenWelcome], alsoFromThisSession: [DoomReportName]);
+
+        await Assert.That(reading.Source).IsEqualTo(WireCharset.Undetermined);
+        await Assert.That(reading.Charset).IsEqualTo("iso-8859-1");
+        await Assert.That(reading.MsspEncoding.GetString(DoomReportName))
+            .IsEqualTo("Doom of Lost Kingdoms (失落的國度)");
+    }
+
+    /// <summary>And the same beside a screen an operator has named, which it also leaves alone.</summary>
+    [Test]
+    public async Task AReportThatProvesUtf8IsReadAsUtf8BesideAnOverriddenScreen()
+    {
+        var reading = WireEncoding.Read([DoomScreenWelcome], "big5", [DoomReportName]);
+
+        await Assert.That(reading.Lines[0]).IsEqualTo("歡迎來到");
+        await Assert.That(reading.MsspEncoding.GetString(DoomReportName))
+            .IsEqualTo("Doom of Lost Kingdoms (失落的國度)");
+    }
+
+    /// <summary>
+    /// A report that is all ASCII proves nothing, and one with a single value that is not UTF-8
+    /// proves nothing about the rest: both keep the session's encoding.
+    /// </summary>
+    [Test]
+    public async Task AReportThatProvesNothingKeepsTheSessionEncoding()
+    {
+        var ascii = WireEncoding.Read([PkuxkxTitle], alsoFromThisSession: [Ascii]);
+        var mixed = WireEncoding.Read([PkuxkxTitle], alsoFromThisSession: [DoomReportName, PkuxkxTitle]);
+
+        await Assert.That(ascii.MsspEncoding).IsEqualTo(ascii.Encoding);
+        await Assert.That(mixed.MsspEncoding).IsEqualTo(mixed.Encoding);
+    }
+
+    /// <summary>
     /// With nothing said about the report, it is read with whatever the session settled on — so the
     /// games nobody has touched decode exactly as they did before this field existed.
     /// </summary>

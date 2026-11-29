@@ -111,6 +111,9 @@ public static class WireEncoding
         // Evidence about the screen only while nothing has said what the report is.
         var votes = report is null ? alsoFromThisSession : null;
 
+        // A report whose own bytes prove UTF-8 is read as UTF-8, whatever the screen turned out to be.
+        report ??= ProvesUtf8(alsoFromThisSession) ? Utf8 : null;
+
         if (Override(overrideName) is { } forced)
         {
             return new WireReading(
@@ -125,6 +128,49 @@ public static class WireEncoding
 
         return new WireReading(
             Decode(lines, Fallback), Fallback.WebName, WireCharset.Undetermined, Fallback, report ?? Fallback);
+    }
+
+    /// <summary>
+    /// Whether the report's bytes are, on their own, evidence of UTF-8: every value well-formed and
+    /// at least one byte outside ASCII.
+    /// </summary>
+    /// <remarks>
+    /// <para>
+    /// The same test the screen is held to, applied to the report alone. A screen in Big5 and a
+    /// report in UTF-8 is the common shape for a Taiwanese LPMud (<c>doom.twmuds.com:4000</c>,
+    /// <c>210.59.236.38:5500</c>), and before this the screen's failure dragged the report to the
+    /// Latin-1 fallback with it: <c>時空幻境</c> was listed as its UTF-8 bytes read one by one as
+    /// Latin-1, under the slug <c>ae-c-a-a</c>, until somebody set <c>CHARSET-MSSP</c> by hand.
+    /// Legacy multi-byte text
+    /// essentially never forms well-formed UTF-8 by accident (see the type's remarks), so this is a
+    /// measurement of the bytes, not a guess between candidates.
+    /// </para>
+    /// <para>
+    /// The ASCII clause is what keeps this from deciding anything it has no evidence for: an
+    /// all-ASCII report reads identically under every candidate, so it keeps the session's encoding,
+    /// exactly as before.
+    /// </para>
+    /// </remarks>
+    private static bool ProvesUtf8(IReadOnlyList<byte[]>? report)
+    {
+        if (report is null)
+        {
+            return false;
+        }
+
+        var beyondAscii = false;
+
+        foreach (var value in report)
+        {
+            if (!System.Text.Unicode.Utf8.IsValid(value))
+            {
+                return false;
+            }
+
+            beyondAscii |= !System.Text.Ascii.IsValid(value);
+        }
+
+        return beyondAscii;
     }
 
     /// <summary>Whether every line is well-formed UTF-8. Nothing to read is nothing against it.</summary>
@@ -212,7 +258,8 @@ public enum WireCharset
 /// </param>
 /// <param name="MsspEncoding">
 /// The encoding the report's values are read with. The same object as <paramref name="Encoding"/>
-/// unless an operator's <c>CHARSET-MSSP</c> says the report is in an encoding of its own — which
+/// unless an operator's <c>CHARSET-MSSP</c> says the report is in an encoding of its own, or the
+/// report's bytes prove UTF-8 on their own while the screen's do not — which
 /// happens because world text is legacy when the game is, while a report is generally a config file
 /// somebody wrote in a modern editor, and nothing makes the two agree.
 /// </param>
