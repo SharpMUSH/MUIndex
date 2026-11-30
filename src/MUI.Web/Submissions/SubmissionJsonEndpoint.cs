@@ -48,7 +48,12 @@ public sealed record SubmissionView(string Result, string? Host, int? Port, Subm
 /// <see cref="SubmissionLookup"/>, so a server can poll its own address without using up its bound.
 /// </para>
 /// No antiforgery: a JSON body is not something a third-party page can make a browser send to us
-/// cross-site without a CORS preflight, and this route answers no preflight.
+/// cross-site without a CORS preflight, and this route answers no preflight. A body that does not say
+/// it is JSON (a cross-site form can send <c>text/plain</c>) is refused before it reaches
+/// <see cref="SubmissionService"/>, so it spends nothing of anyone's bound.
+/// <para>
+/// <b>The GET is never cached.</b> A queued answer must not outlive the listing it turns into.
+/// </para>
 /// </remarks>
 public static class SubmissionJsonEndpoint
 {
@@ -64,6 +69,14 @@ public static class SubmissionJsonEndpoint
             SubmissionSource sources,
             IGameStore games) =>
         {
+            if (!context.Request.HasJsonContentType())
+            {
+                return Results.Json(
+                    new SubmissionView(SubmitLinks.Token(SubmissionOutcome.Malformed), null, null, null),
+                    ApiJson.Options,
+                    statusCode: StatusCodes.Status400BadRequest);
+            }
+
             var request = await ReadAsync(context);
             var receipt = await submissions.SubmitAsync(
                 request?.Host,
@@ -90,6 +103,7 @@ public static class SubmissionJsonEndpoint
             string? host,
             string? port) =>
         {
+            context.Response.Headers.CacheControl = "no-store";
             var found = await lookup.FindAsync(host, port, context.RequestAborted);
             if (found is null)
             {
