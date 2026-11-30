@@ -887,8 +887,8 @@ PRs are landing.
 `deploy/traefik/incident-limits.yml` captures the September 2026 outage mitigation. Traefik's
 watched directory loads it automatically, including after container recreation or a host reboot.
 The router targets filtered `/games` requests and their locale-prefixed equivalents on
-`mu-index.com`, and the filtered API listing `/api/games` with them (the locale prefix's
-`[a-z]{2,3}` matches `api`), which the API guide publishes as the read API's rate; the ordinary game list, homepage, assets and other routes retain their existing routing.
+`mu-index.com`; it leaves out `/api/`, whose listing the locale prefix's `[a-z]{2,3}` would
+otherwise match as if `api` were a language. The API listing, the ordinary game list, homepage, assets and other routes retain their existing routing.
 This is configuration for the production domain: another deployment must change the host matcher.
 
 The middleware runs in this order:

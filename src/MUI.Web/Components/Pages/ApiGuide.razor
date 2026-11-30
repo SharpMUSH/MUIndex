@@ -117,9 +117,7 @@ GET /api/games/{id-or-slug}/availability</code></pre>
             Preserve sources and dates, cite individual game pages, and distinguish reported claims from observations.</p>
         <p>Cache responses. Send the previous <code>ETag</code> as <code>If-None-Match</code> on later reads;
             unchanged responses return <code>304</code> without a body. Follow <code>Cache-Control</code>,
-            use modest request rates, and prefer an export to fetching every game separately for a bulk import.
-            A filtered listing answers about two requests a second from one address, with short bursts of five;
-            past that it returns <code>429</code>, and the request can be sent again a moment later.</p>
+            use modest request rates, and prefer an export to fetching every game separately for a bulk import.</p>
         <p>The public catalogue and contract are crawlable. Account and administration services are separate
             and require their own authorization. This read API cannot edit records or contact game operators.</p>
     </section>
