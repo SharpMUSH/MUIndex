@@ -64,6 +64,9 @@ GET /api/games/{id-or-slug}</code></pre>
             <dt><code>limit</code> and <code>offset</code></dt>
             <dd>Pagination: default limit 100, maximum 500. Advance offset by the returned count until reaching total.
                 The catalogue can change between requests.</dd>
+            <dt><code>include=details</code></dt>
+            <dd>Adds each game's <code>endpoints</code> and <code>fields</code>, as its full record carries them,
+                so one request can print where to connect. The page size is then at most 50.</dd>
         </dl>
         <p>Open-ended facets accept <code>!value</code> to exclude a value and <code>~unknown</code>
             to select missing information. The contract also lists activity bands, last-seen filters,
@@ -114,7 +117,9 @@ GET /api/games/{id-or-slug}/availability</code></pre>
             Preserve sources and dates, cite individual game pages, and distinguish reported claims from observations.</p>
         <p>Cache responses. Send the previous <code>ETag</code> as <code>If-None-Match</code> on later reads;
             unchanged responses return <code>304</code> without a body. Follow <code>Cache-Control</code>,
-            use modest request rates, and prefer an export to fetching every game separately for a bulk import.</p>
+            use modest request rates, and prefer an export to fetching every game separately for a bulk import.
+            A filtered listing answers about two requests a second from one address, with short bursts of five;
+            past that it returns <code>429</code>, and the request can be sent again a moment later.</p>
         <p>The public catalogue and contract are crawlable. Account and administration services are separate
             and require their own authorization. This read API cannot edit records or contact game operators.</p>
     </section>

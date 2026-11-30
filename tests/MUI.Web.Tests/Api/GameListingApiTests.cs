@@ -314,4 +314,51 @@ public class GameListingApiTests
         await Assert.That(absurd.GetProperty("limit").GetInt32())
             .IsEqualTo(GameFilterBinding.MaxLimit);
     }
+
+    [Test]
+    public async Task DetailsCarryTheGameRecordsOwnEndpointsAndFields()
+    {
+        await using var host = await ApiHost.StartAsync();
+
+        var listing = await Json.ElementAsync(
+            await host.Client.GetAsync($"{ApiRoutes.Games}?{GameEndpoints.Details.Key}={GameEndpoints.Details.Value}"));
+        var rows = listing.GetProperty("games").EnumerateArray().ToList();
+        await Assert.That(rows.Count).IsGreaterThan(0);
+
+        foreach (var row in rows)
+        {
+            var record = await Json.ElementAsync(
+                await host.Client.GetAsync(row.GetProperty("apiUrl").GetString()));
+
+            await Assert.That(row.GetProperty("endpoints").GetRawText())
+                .IsEqualTo(record.GetProperty("endpoints").GetRawText());
+            await Assert.That(row.GetProperty("fields").GetRawText())
+                .IsEqualTo(record.GetProperty("fields").GetRawText());
+        }
+    }
+
+    [Test]
+    public async Task WithoutDetailsARowSaysItWasNotAskedRatherThanThatItHasNone()
+    {
+        await using var host = await ApiHost.StartAsync();
+
+        var listing = await Json.ElementAsync(await host.Client.GetAsync(ApiRoutes.Games));
+        var row = listing.GetProperty("games")[0];
+
+        await Assert.That(row.GetProperty("endpoints").ValueKind).IsEqualTo(JsonValueKind.Null);
+        await Assert.That(row.GetProperty("fields").ValueKind).IsEqualTo(JsonValueKind.Null);
+    }
+
+    [Test]
+    public async Task DetailsHoldAPageToItsOwnLimitAndSaySo()
+    {
+        await using var host = await ApiHost.StartAsync();
+
+        var listing = await Json.ElementAsync(await host.Client.GetAsync(
+            $"{ApiRoutes.Games}?limit=500&{GameEndpoints.Details.Key}={GameEndpoints.Details.Value}"));
+
+        await Assert.That(listing.GetProperty("limit").GetInt32()).IsEqualTo(GameEndpoints.Details.MaxLimit);
+        await Assert.That(listing.GetProperty("count").GetInt32())
+            .IsLessThanOrEqualTo(GameEndpoints.Details.MaxLimit);
+    }
 }

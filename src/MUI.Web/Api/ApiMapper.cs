@@ -45,6 +45,26 @@ public static class ApiMapper
         Window(game.PlayersOverWindow));
 
     /// <summary>
+    /// A listing row with the two parts of its game record a directory of games needs to print a
+    /// connect line: where to connect, and what the game declares about itself.
+    /// </summary>
+    /// <remarks>
+    /// Read off the same <see cref="GamePage"/> the game route reads, so a row's addresses and fields
+    /// can never disagree with the record its <c>apiUrl</c> points at.
+    /// </remarks>
+    public static GameSummaryView Detailed(GameSummaryView row, GamePage page, DateTimeOffset now)
+    {
+        ArgumentNullException.ThrowIfNull(row);
+        ArgumentNullException.ThrowIfNull(page);
+
+        return row with
+        {
+            Endpoints = [.. page.Endpoints.Select(Endpoint)],
+            Fields = page.Declared.ToDictionary(f => f.Key, f => Provenance(f.Value, now), StringComparer.Ordinal),
+        };
+    }
+
+    /// <summary>
     /// A window's figures, carried across with the tally they were taken over.
     /// </summary>
     /// <remarks>

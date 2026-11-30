@@ -36,11 +36,18 @@ public static class GameEndpoints
 
         // One instant for the whole response, so a listing can't disagree with its own generatedAt.
         var now = ApiClock.Now(clock);
+        var details = Details.Requested(http.Request.Query);
+        var limit = details ? Math.Min(query.Limit, Details.MaxLimit) : query.Limit;
         var page = matched.Games
             .Skip(query.Offset)
-            .Take(query.Limit)
+            .Take(limit)
             .Select(game => ApiMapper.Summary(game, now))
             .ToList();
+
+        if (details)
+        {
+            page = await Details.AddAsync(page, queries, now, http.RequestAborted);
+        }
 
         await ApiResponse.WriteJsonAsync(http, new GameListView(
             ApiVersion.Current,
@@ -48,10 +55,50 @@ public static class GameEndpoints
             query.Echo,
             [.. matched.Facets.Select(ApiMapper.Facet)],
             Total: matched.Games.Count,
-            query.Limit,
+            limit,
             query.Offset,
             Count: page.Count,
             page));
+    }
+
+    /// <summary>
+    /// <c>?include=details</c>: each row also carries its game record's <c>endpoints</c> and
+    /// <c>fields</c>, so a directory that prints connect lines needs one request rather than one per game.
+    /// </summary>
+    /// <remarks>
+    /// Each row is one more record read, so a page that asks for them is held to
+    /// <see cref="MaxLimit"/> rows; the response's <c>limit</c> says what was applied, and paging by
+    /// <c>offset</c> reaches the rest as it does any listing.
+    /// </remarks>
+    public static class Details
+    {
+        public const string Key = "include";
+
+        public const string Value = "details";
+
+        public const int MaxLimit = 50;
+
+        public static bool Requested(IQueryCollection query) =>
+            query[Key].Any(v => (v ?? string.Empty)
+                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                .Contains(Value, StringComparer.OrdinalIgnoreCase));
+
+        public static async Task<List<GameSummaryView>> AddAsync(
+            IReadOnlyList<GameSummaryView> rows,
+            IGameQueries queries,
+            DateTimeOffset now,
+            CancellationToken cancellationToken)
+        {
+            var detailed = new List<GameSummaryView>(rows.Count);
+            foreach (var row in rows)
+            {
+                // A game the listing just returned has a record; if it vanished in between (a merge),
+                // the row goes out without details rather than with an empty list that reads as none.
+                var record = await queries.FindAsync(row.Id, cancellationToken);
+                detailed.Add(record is null ? row : ApiMapper.Detailed(row, record, now));
+            }
+            return detailed;
+        }
     }
 
     /// <summary>
