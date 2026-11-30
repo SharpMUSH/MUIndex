@@ -14,6 +14,20 @@
           "mui-games-rate",
           "mui-games-inflight"
         ]
+      },
+      "mui-games-shallow": {
+        "rule": "Host(`mu-index.com`) && PathRegexp(`^/([a-z]{2,3}(-[A-Za-z0-9]{1,8})*/)?games/?$`) && (QueryRegexp(`adult`, `.+`) || QueryRegexp(`band`, `.+`) || QueryRegexp(`charset`, `.+`) || QueryRegexp(`codebase`, `.+`) || QueryRegexp(`family`, `.+`) || QueryRegexp(`genre`, `.+`) || QueryRegexp(`language`, `.+`) || QueryRegexp(`lineage`, `.+`) || QueryRegexp(`seen`, `.+`) || QueryRegexp(`trending`, `.+`) || QueryRegexp(`uncounted`, `.+`) || QueryRegexp(`unreachable`, `.+`) || QueryRegexp(`version`, `.+`)) && Header(`X-MUI-Shallow-Filter`, `1`)",
+        "priority": 110,
+        "entryPoints": [
+          "websecure"
+        ],
+        "tls": {},
+        "service": "mui-web@docker",
+        "middlewares": [
+          "mui-games-client-rate",
+          "mui-games-shallow-rate",
+          "mui-games-shallow-inflight"
+        ]
       }
     },
     "middlewares": {
@@ -42,6 +56,24 @@
           "burst": 5,
           "sourceCriterion": {
             "requestHeaderName": "CF-Connecting-IP"
+          }
+        }
+      },
+      "mui-games-shallow-rate": {
+        "rateLimit": {
+          "average": 10,
+          "period": "1s",
+          "burst": 20,
+          "sourceCriterion": {
+            "requestHost": true
+          }
+        }
+      },
+      "mui-games-shallow-inflight": {
+        "inFlightReq": {
+          "amount": 10,
+          "sourceCriterion": {
+            "requestHost": true
           }
         }
       }
