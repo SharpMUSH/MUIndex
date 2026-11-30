@@ -192,6 +192,19 @@ services:
       traefik.http.middlewares.mui-crawler-redirect.redirectregex.replacement: https://${SITE_DOMAIN:?set SITE_DOMAIN in .env}/crawler
       traefik.http.middlewares.mui-crawler-redirect.redirectregex.permanent: "true"
 
+      # --- Readers holding the reader key ---------------------------------------------------------
+      # A request carrying X-MUI-Reader-Key with the value from .env skips the filtered-listing flood
+      # rule (deploy/traefik/incident-limits.yml, priority 100): this router outranks it, and has no
+      # rate middleware. It exists for a site that republishes the listing from a server of its own
+      # and caches it, such as SharpMUSH's documentation, whose shared egress addresses would otherwise
+      # be throttled with the flood. The key is set in .env and on the reader's side, never in git.
+      traefik.http.routers.mui-reader.rule: Host(`${SITE_DOMAIN:?set SITE_DOMAIN in .env}`) && Header(`X-MUI-Reader-Key`, `${MUI_READER_KEY:?set MUI_READER_KEY in .env (openssl rand -hex 32)}`)
+      traefik.http.routers.mui-reader.priority: "200"
+      traefik.http.routers.mui-reader.entrypoints: websecure
+      traefik.http.routers.mui-reader.tls: "true"
+      traefik.http.routers.mui-reader.middlewares: mui-compress
+      traefik.http.routers.mui-reader.service: mui-web
+
       # --- What actually receives the traffic ----------------------------------------------------
       # One service, shared by every router above, so `deploy.replicas: 2` (above) becomes two
       # backends in ONE load-balancer pool rather than two independent services — Traefik's Docker
