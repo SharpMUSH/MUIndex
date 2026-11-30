@@ -197,6 +197,7 @@ public static class SiteComposition
             // Registry is registered alongside the database. Against the demo fixture the form is
             // absent, not present and silently doing nothing — same choice the claim surface makes.
             app.MapMuiSubmissions();
+            app.MapMuiSubmissionJson();
 
             // Served from this origin so a reader's address is never spent on a third-party host.
             app.MapMuiIcons();
