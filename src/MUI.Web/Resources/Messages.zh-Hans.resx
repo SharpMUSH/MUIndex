@@ -350,7 +350,7 @@
     <value>Discord</value>
   </data>
   <data name="nav.submit" xml:space="preserve">
-    <value>提交</value>
+    <value>提交游戏</value>
   </data>
   <data name="nav.submitGame" xml:space="preserve">
     <value>提交游戏</value>
