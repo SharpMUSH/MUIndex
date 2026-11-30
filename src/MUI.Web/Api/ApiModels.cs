@@ -200,7 +200,12 @@ public sealed record GameSummaryView(
     string ApiUrl,
 
     // What a window sort ranked this row on; present only when one was asked for, not on every response.
-    PresenceWindowView? PlayersOverWindow = null);
+    PresenceWindowView? PlayersOverWindow = null,
+
+    // The game record's own addresses and declared fields, only under ?include=details (see
+    // GameEndpoints.Details); null otherwise, which says "not asked for", never "has none".
+    IReadOnlyList<EndpointView>? Endpoints = null,
+    IReadOnlyDictionary<string, ProvenanceView>? Fields = null);
 
 /// <summary>
 /// One game's counts over one window, as <c>?sort=medianWeek</c> and its neighbours rank on them.

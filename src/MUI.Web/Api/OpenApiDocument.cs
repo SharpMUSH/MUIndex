@@ -185,6 +185,11 @@ internal static class OpenApiDocument
                 + "Unset, they are included.",
             values: ["yes", "!yes", "~unknown"]));
         parameters.Add(Parameter(FacetKeys.Trending, "Weekly count trend; prefix ! to exclude, or ~unknown for no trend."));
+        parameters.Add(Parameter(
+            GameEndpoints.Details.Key,
+            "details adds each game's endpoints and fields, as the game record carries them. "
+                + $"Page size is then at most {GameEndpoints.Details.MaxLimit}; the response's limit says what was applied.",
+            values: [GameEndpoints.Details.Value]));
         return parameters;
     }
 
