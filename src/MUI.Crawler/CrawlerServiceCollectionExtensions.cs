@@ -179,6 +179,7 @@ public static class CrawlerServiceCollectionExtensions
         services.TryAddSingleton<ISubmissionLog>(
             s => new NpgsqlSubmissionLog(s.GetRequiredService<NpgsqlDataSource>()));
         services.TryAddSingleton<SubmissionService>();
+        services.TryAddSingleton<SubmissionLookup>();
 
         // Staff's lead routine (crawl_lead_add over /mcp): the form's checks, its own bound and log.
         services.TryAddSingleton(options.Leads);
