@@ -891,6 +891,14 @@ The router targets filtered `/games` requests and their locale-prefixed equivale
 `[a-z]{2,3}` matches `api`), which the API guide publishes as the read API's rate; the ordinary game list, homepage, assets and other routes retain their existing routing.
 This is configuration for the production domain: another deployment must change the host matcher.
 
+A request carrying the reader key in `X-MUI-Reader-Key` skips this router. The `mui-reader` router
+(labels on `web` in `deploy/compose.production.yaml`, priority 200) matches it first and applies no
+rate middleware. The key is `MUI_READER_KEY` in `.env`; Compose refuses to start without it. It is
+for a site that republishes the listing from its own server and caches it, such as SharpMUSH's
+documentation, which reads from Netlify's shared addresses. Anyone holding the key skips the limits,
+so it is kept in `.env` and the reader's settings only. To rotate it, change both, then run
+`docker compose up -d web`.
+
 The middleware runs in this order:
 
 - Per `CF-Connecting-IP`: 2 requests/second, burst 5.
