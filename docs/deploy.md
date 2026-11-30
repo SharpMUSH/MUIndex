@@ -895,9 +895,10 @@ A request carrying the reader key in `X-MUI-Reader-Key` skips this router. The `
 (labels on `web` in `deploy/compose.production.yaml`, priority 200) matches it first and applies no
 rate middleware. The key is `MUI_READER_KEY` in `.env`; Compose refuses to start without it. It is
 for a site that republishes the listing from its own server and caches it, such as SharpMUSH's
-documentation, which reads from Netlify's shared addresses. Anyone holding the key skips the limits,
-so it is kept in `.env` and the reader's settings only. To rotate it, change both, then run
-`docker compose up -d web`.
+documentation, which reads from Netlify's shared addresses and takes the same value as
+`MUINDEX_READER_KEY` in Netlify's environment variables. Anyone holding the key skips the limits, so
+it is kept in `.env` and the reader's settings only. To rotate it, change `MUI_READER_KEY` and
+`MUINDEX_READER_KEY` together, then run `docker compose up -d web`.
 
 The middleware runs in this order:
 
@@ -914,8 +915,9 @@ request within 15s and closes an idle connection after 30s. The access log omits
 a flood's size is read from Cloudflare's analytics rather than from this log.
 
 After merging, pull the repository in `/opt/muindex`; Watchtower does not update these files.
-Validate with `docker compose config --quiet`, then apply proxy changes with
-`docker compose up -d --no-deps traefik`. The dynamic file is watched, so middleware-only changes
+With `MUI_READER_KEY` set in `.env`, validate with `docker compose config --quiet`, then apply
+proxy changes with `docker compose up -d --no-deps traefik`, and recreate `web` with
+`docker compose up -d web` so its `mui-reader` labels apply. The dynamic file is watched, so middleware-only changes
 need no restart. Check the homepage and `/games` return 200, filtered requests appear under
 `mui-games-protection@file` in access logs, excess requests receive 429 (and are absent from those
 logs), and the proxy restart count remains stable. To roll back, restore the previous Compose overlay and remove the dynamic
