@@ -906,6 +906,20 @@ The middleware runs in this order:
 - Shared across the filtered-listing host: 15 requests/second, burst 30.
 - Shared concurrency: at most 20 requests in flight.
 
+A filtered listing with three or fewer query parameters has a budget of its own. The `mui-games-shallow`
+router (priority 110) matches when Cloudflare has set `X-MUI-Shallow-Filter: 1`, and applies the same
+per-client limit with a separate shared rate of 10 requests/second (burst 20) and 10 in flight. The
+flood measured on 2026-11-30 (about 130 requests/second from a residential proxy pool, no address faster than one request
+every six seconds) put five or more filters on 99% of its URLs, while readers and search
+crawlers rarely use more than two; before this split they shared one bucket and the flood kept it
+empty. The flood is slowed, not blocked: deep combinations keep the 15 requests/second they had.
+
+The header comes from two Request Header Transform Rules on the zone (Rules → Transform Rules →
+Request Header): the first removes any client-sent `X-MUI-Shallow-Filter` on every request, the second
+sets it to `1` when `len(http.request.uri.args.names) le 3`. A request without the header, including
+one sent straight to the origin, falls to the deep-filter limits, so the split fails closed. Another
+deployment without those rules simply has one bucket, as before.
+
 Excess requests return HTTP 429. Filtered listings can therefore be throttled during a distributed
 flood even for ordinary visitors. The Cloudflare client header provides fairness, not authentication;
 the shared rate and concurrency caps still apply if a direct-origin caller spoofs that header.
