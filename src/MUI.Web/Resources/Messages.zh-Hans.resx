@@ -2699,7 +2699,7 @@
     <value>把你的在线人数放到自己的网站上</value>
   </data>
   <data name="account.badge.carries" xml:space="preserve">
-    <value>这个徽标同时带上计数和我们实测它的时间，因为一个没有时间的数字，正是本站要取而代之的东西。</value>
+    <value>这个徽标同时带上计数、它是我们实测的还是游戏自报的，以及它有多旧，因为一个没有时间的数字，正是本站要取而代之的东西。</value>
   </data>
   <data name="account.badge.states" xml:space="preserve">
     <value>我们未能计数时，它显示{unknown}而不是零；游戏停止应答时，它显示{archived}。</value>

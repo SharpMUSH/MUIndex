@@ -6,16 +6,24 @@ using MUI.Catalog;
 
 namespace MUI.Web.Api;
 
-/// <summary>What a badge can be showing. Three states, and never two.</summary>
+/// <summary>What a badge can be showing.</summary>
 /// <remarks>
 /// The same three-state discipline §5.4 applies to the heatmap, applied to a number on somebody
 /// else's front page. <see cref="Counted"/> covers a measured zero (a real fact); <see cref="Unknown"/>
 /// covers both "could not count" and "not counted recently" — collapsing that into a zero is rule 4,
-/// broken on a page we do not control.
+/// broken on a page we do not control. <see cref="Declared"/> is a count the game states about itself
+/// (MSSP <c>PLAYERS</c>), shown as theirs and never as ours (rule 1).
 /// </remarks>
 public enum BadgeState
 {
     Counted,
+
+    /// <summary>
+    /// A count the game published about itself. Accepted as its player count — a game that states
+    /// one is never asked <c>WHO</c>, so it would otherwise read "players unknown" for ever — but
+    /// labelled and coloured as declared, not measured.
+    /// </summary>
+    Declared,
 
     Unknown,
 
@@ -49,6 +57,9 @@ public static class PlayerBadge
     /// <summary>The site's own accent, which means <em>measured</em> everywhere it appears.</summary>
     private const string Measured = "#35d29a";
 
+    /// <summary>The site's amber, which means <em>declared</em> everywhere it appears (app.css <c>--amber</c>).</summary>
+    private const string Stated = "#d8a13a";
+
     /// <summary>Grey. Never the accent, because there is nothing measured to point at.</summary>
     private const string Absent = "#6b747c";
 
@@ -69,13 +80,17 @@ public static class PlayerBadge
             return new BadgeReading(BadgeState.Archived, null, null, game.LastReachableAt);
         }
 
-        // The badge paints the measured accent and writes "measured Xm ago", so a count the game
-        // merely asserted in MSSP must not reach it — read off the same ProvenanceChip.IsMeasured
-        // ApiMapper reads, so the badge and playersNowState can't disagree. Declared renders as
-        // unknown; the game's own claim belongs on its page, labelled as theirs.
-        return game is { PlayersNow: { } count, PlayersNowProvenance: { IsMeasured: true } chip }
-            ? new BadgeReading(BadgeState.Counted, count, now - chip.LastConfirmedAt, game.LastReachableAt)
-            : new BadgeReading(BadgeState.Unknown, null, null, game.LastReachableAt);
+        // Measured and declared are told apart off the same ProvenanceChip.IsMeasured ApiMapper reads,
+        // so the badge and playersNowState can't disagree. A count with no chip has no age and is
+        // published as unknown, never as a bare figure.
+        return game switch
+        {
+            { PlayersNow: { } count, PlayersNowProvenance: { IsMeasured: true } chip } =>
+                new BadgeReading(BadgeState.Counted, count, Age(now, chip.LastConfirmedAt), game.LastReachableAt),
+            { PlayersNow: { } count, PlayersNowProvenance: { } chip } =>
+                new BadgeReading(BadgeState.Declared, count, Age(now, chip.LastConfirmedAt), game.LastReachableAt),
+            _ => new BadgeReading(BadgeState.Unknown, null, null, game.LastReachableAt),
+        };
     }
 
     /// <summary>The badge as an SVG document.</summary>
@@ -84,7 +99,12 @@ public static class PlayerBadge
         ArgumentNullException.ThrowIfNull(reading);
 
         var value = reading.Text;
-        var colour = reading.State is BadgeState.Counted ? Measured : Absent;
+        var colour = reading.State switch
+        {
+            BadgeState.Counted => Measured,
+            BadgeState.Declared => Stated,
+            _ => Absent,
+        };
 
         var labelWidth = Width(Label) + 12;
         var valueWidth = Width(value) + 12;
@@ -121,6 +141,9 @@ public static class PlayerBadge
     /// <remarks>A 404 with a body rather than an empty one — a broken-image icon would tell the operator nothing. Still 404, never cached.</remarks>
     public static string UnknownSvg() =>
         Svg(new BadgeReading(BadgeState.Unknown, null, null, null) { Override = "unknown game" }, "mu*index");
+
+    /// <summary>Ages never go negative: a count read in the same instant is zero old, not minus a few milliseconds.</summary>
+    private static TimeSpan Age(DateTimeOffset now, DateTimeOffset at) => now > at ? now - at : TimeSpan.Zero;
 
     /// <summary>
     /// How wide a string renders at 11px, near enough to lay a box out around it.
@@ -174,6 +197,7 @@ public sealed record BadgeReading(
     public string Text => Override ?? State switch
     {
         BadgeState.Counted => $"{Count!.Value.ToString(CultureInfo.InvariantCulture)} now · {Relative()}",
+        BadgeState.Declared => $"{Count!.Value.ToString(CultureInfo.InvariantCulture)} declared · {Relative()}",
         BadgeState.Archived => ArchivedText,
         _ => UnknownText,
     };
@@ -182,6 +206,7 @@ public sealed record BadgeReading(
     public string Description => State switch
     {
         BadgeState.Counted => $"{Count} players measured {Relative()} ago",
+        BadgeState.Declared => $"{Count} players declared by the game, read {Relative()} ago",
         BadgeState.Archived => "archived — this game has stopped answering",
         _ => "player count not measured",
     };
@@ -190,6 +215,7 @@ public sealed record BadgeReading(
     public string Word => State switch
     {
         BadgeState.Counted => "measured",
+        BadgeState.Declared => "declared",
         BadgeState.Archived => "archived",
         _ => "unknown",
     };

@@ -146,7 +146,7 @@ public static class BadgeEndpoints
 /// <summary>
 /// The badge as data (spec §8.5), for a site that would rather render its own.
 /// </summary>
-/// <remarks><see cref="Count"/> is null whenever nothing was measured; <see cref="State"/> says which of the three cases that is, so a consumer can't coerce null to zero by accident.</remarks>
+/// <remarks><see cref="Count"/> is null whenever there is no count; <see cref="State"/> says which case it is (<c>measured</c>, <c>declared</c>, <c>unknown</c>, <c>archived</c>), so a consumer can't coerce null to zero by accident or take a declared count for a measured one. <see cref="MeasuredAt"/> is set only for <c>measured</c>; a declared count's age is in <see cref="AgeSeconds"/>.</remarks>
 public sealed record BadgeView(
     string Slug,
     string Name,

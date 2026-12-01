@@ -2699,7 +2699,7 @@
     <value>je spelerstelling op je eigen site zetten</value>
   </data>
   <data name="account.badge.carries" xml:space="preserve">
-    <value>De badge draagt de telling én wanneer we die gemeten hebben, want een getal zonder ouderdom is precies wat deze site wil vervangen.</value>
+    <value>De badge draagt de telling, of wij die gemeten hebben of het spel die opgeeft, en hoe oud die is, want een getal zonder ouderdom is precies wat deze site wil vervangen.</value>
   </data>
   <data name="account.badge.states" xml:space="preserve">
     <value>Hij zegt {unknown} in plaats van nul wanneer we niet konden tellen, en {archived} als het spel stopt met antwoorden.</value>
