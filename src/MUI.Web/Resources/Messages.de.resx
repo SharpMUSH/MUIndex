@@ -2699,7 +2699,7 @@
     <value>Ihre Spielerzahl auf Ihrer eigenen Website zeigen</value>
   </data>
   <data name="account.badge.carries" xml:space="preserve">
-    <value>Das Abzeichen trägt die Zählung und den Zeitpunkt, an dem wir sie gemessen haben, denn eine Zahl ohne Alter ist genau das, was diese Website ersetzen soll.</value>
+    <value>Das Abzeichen trägt die Zählung, ob wir sie gemessen oder das Spiel sie angegeben hat, und wie alt sie ist, denn eine Zahl ohne Alter ist genau das, was diese Website ersetzen soll.</value>
   </data>
   <data name="account.badge.states" xml:space="preserve">
     <value>Es sagt {unknown} statt null, wenn wir nicht zählen konnten, und {archived}, wenn das Spiel nicht mehr antwortet.</value>

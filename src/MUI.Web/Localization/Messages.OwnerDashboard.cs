@@ -81,7 +81,7 @@ public static partial class Messages
         // {unknown}/{archived} are the badge's own bytes, not translatable text — it answers one
         // address to everybody.
         ["account.badge.summary"] = "put your player count on your own site",
-        ["account.badge.carries"] = "The badge carries the count and when we measured it, because a "
+        ["account.badge.carries"] = "The badge carries the count, whether we measured it or the game declared it, and how old it is, because a "
             + "number with no age is the thing this site exists to replace.",
         ["account.badge.states"] = "It says {unknown} rather than nought when we could not count, "
             + "and {archived} if the game stops answering.",

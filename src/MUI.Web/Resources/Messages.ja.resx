@@ -2699,7 +2699,7 @@
     <value>自分のサイトに接続数を載せる</value>
   </data>
   <data name="account.badge.carries" xml:space="preserve">
-    <value>バッジは接続数と、それを実測した時期を併せて示す。古さの分からない数値こそ、このサイトが置き換えるために存在するものだから。</value>
+    <value>バッジは接続数と、それが実測か自己申告か、そしてその古さを併せて示す。古さの分からない数値こそ、このサイトが置き換えるために存在するものだから。</value>
   </data>
   <data name="account.badge.states" xml:space="preserve">
     <value>数えられなかったときはゼロではなく{unknown}と表示し、ゲームが応答しなくなれば{archived}と表示する。</value>

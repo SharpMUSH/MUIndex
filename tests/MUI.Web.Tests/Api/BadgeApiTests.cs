@@ -25,16 +25,17 @@ public class BadgeApiTests
     }
 
     /// <summary>
-    /// A count the game asserted about itself never goes out as a measurement of ours.
+    /// A count the game states about itself is published as its count, labelled as theirs.
     /// </summary>
     /// <remarks>
-    /// Ashen Court publishes <c>PLAYERS</c> in MSSP and answers no pre-login <c>WHO</c>; the badge
-    /// must not launder that into "measured". Aardwolf's count, read off the connect screen
-    /// ourselves, is the control showing the line is drawn on <em>source</em>, not on who authored
-    /// the number.
+    /// Ashen Court publishes <c>PLAYERS</c> in MSSP and answers no pre-login <c>WHO</c>; a game that
+    /// states its count is never asked <c>WHO</c>, so hiding the statement left the badge reading
+    /// "players unknown" for ever. It shows, as declared and in amber, and never as "now" in the
+    /// measured accent. Aardwolf's count, read off the connect screen ourselves, is the control
+    /// showing the line is drawn on <em>source</em>, not on who authored the number.
     /// </remarks>
     [Test]
-    public async Task ADeclaredCountIsNotPublishedAsAMeasuredOne()
+    public async Task ADeclaredCountIsPublishedAsDeclaredNeverAsMeasured()
     {
         await using var host = await ApiHost.StartAsync();
 
@@ -43,14 +44,17 @@ public class BadgeApiTests
         var measured = await host.Client.GetStringAsync("/g/m-u-s-h/badge.svg");
         var banner = await host.Client.GetStringAsync("/g/aardwolf/badge.svg");
 
-        await Assert.That(declared).Contains("players unknown");
+        await Assert.That(declared).Contains("9 declared");
         await Assert.That(declared).DoesNotContain("9 now")
             .Because("nine is what the game says about itself, not what we counted");
+        await Assert.That(declared).DoesNotContain("#35d29a");
+        await Assert.That(declared).Contains("#d8a13a");
 
-        await Assert.That(json.GetProperty("state").GetString()).IsEqualTo("unknown");
-        await Assert.That(json.GetProperty("count").ValueKind).IsEqualTo(JsonValueKind.Null);
+        await Assert.That(json.GetProperty("state").GetString()).IsEqualTo("declared");
+        await Assert.That(json.GetProperty("count").GetInt32()).IsEqualTo(9);
+        await Assert.That(json.GetProperty("ageSeconds").GetDouble()).IsGreaterThanOrEqualTo(0);
         await Assert.That(json.GetProperty("measuredAt").ValueKind).IsEqualTo(JsonValueKind.Null)
-            .Because("an instant beside no count of ours would name a measurement nobody took");
+            .Because("an instant named measuredAt beside a declared count would name a measurement nobody took");
 
         await Assert.That(measured).Contains("15 now");
 
