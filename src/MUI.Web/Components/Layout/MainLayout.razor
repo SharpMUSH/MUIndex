@@ -52,10 +52,12 @@
                 </span>
 
                 @* Step 4: submit moves in here rather than being dropped — a step loses decoration,
-                   never a destination. About and sign in stay in the bar. *@
+                   never a destination. About follows it on a phone; sign in stays in the bar. The
+                   copy of about carries no `aria-current`: the bar's own is the one marker. *@
                 <span class="menu-tail">
                     <span class="nav-label" aria-hidden="true">@L("nav.thisSite")</span>
                     <a href="@HttpContext.Link("/submit")">@L("nav.submitGame")</a>
+                    <a class="menu-about" href="@HttpContext.Link("/about")">@L("nav.about")</a>
                 </span>
 
                 @* Step 5: the two reading controls, same move as `submit`. Theme stays in the bar
@@ -76,7 +78,7 @@
         @* Reuses the same non-primary `.action` treatment and 40em/62.5em collapse as submit
            below, so this costs nothing new against the width ladder above — it degrades exactly
            where submit already does, rather than opening a fresh breakpoint to tune. *@
-        @Item("/about", L("nav.about"))
+        @Item("/about", L("nav.about"), "about")
         <a class="action" href="@HttpContext.Link("/submit")">@L("nav.submit")</a>
         @if (HttpContext?.User is { Identity.IsAuthenticated: true })
         {
@@ -130,9 +132,12 @@
     /// locale-invariant path — the locale routing middleware moves the locale into
     /// <c>PathBase</c>), never against the translated link text.
     /// </remarks>
-    private RenderFragment Item(string href, string text) =>
-        @<a href="@HttpContext.Link(href)" class="@(IsCurrent(href) ? "on" : null)"
+    private RenderFragment Item(string href, string text, string? cls = null) =>
+        @<a href="@HttpContext.Link(href)" class="@Classes(cls, IsCurrent(href) ? "on" : null)"
             aria-current="@(IsCurrent(href) ? "page" : null)">@text</a>;
+
+    private static string? Classes(params string?[] names) =>
+        names.Where(n => n is not null).ToArray() is { Length: > 0 } some ? string.Join(' ', some) : null;
 
     /// <summary>
     /// The offer to read this page as text, where there is one.

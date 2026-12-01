@@ -141,7 +141,7 @@ public static partial class Messages
         ["nav.rankings"] = "rankings",
         ["nav.about"] = "about",
         ["nav.discord"] = "Discord",
-        ["nav.submit"] = "submit",
+        ["nav.submit"] = "submit game",
         ["nav.submitGame"] = "submit a game",
         ["nav.signIn"] = "sign in",
         ["nav.yourGames"] = "your games",

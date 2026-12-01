@@ -457,7 +457,7 @@
     <comment>site chrome</comment>
   </data>
   <data name="nav.submit" xml:space="preserve">
-    <value>submit</value>
+    <value>submit game</value>
     <comment>site chrome</comment>
   </data>
   <data name="nav.submitGame" xml:space="preserve">

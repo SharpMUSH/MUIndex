@@ -19,6 +19,12 @@
     @* Fingerprinted rather than a bare "app.css": the front proxy caches wwwroot for hours, so an
        unfingerprinted name would serve new markup against a stale cached stylesheet after a deploy. *@
     <link rel="stylesheet" href="@Stylesheet" />
+    @* The site's own faces (see SiteFonts). After app.css, which stays the head's first stylesheet:
+       an @font-face applies wherever it is declared, so order costs nothing here. *@
+    @foreach (var face in SiteFonts.All)
+    {
+        <link rel="stylesheet" href="@face.Href" integrity="@face.Integrity" crossorigin="anonymous" />
+    }
 
     @* SVG is the real icon (stays sharp at any size); .ico is the fallback for browsers that need one. *@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
