@@ -64,13 +64,14 @@ public class SiteHeaderTests
 
         await Assert.That(catalogues).Contains("/games");
         await Assert.That(catalogues).Contains("/rankings");
-        await Assert.That(catalogues).DoesNotContain("/about");
-
-        // Submit lives in `menu-tail`, shown only when the right-hand cluster has room.
+        // Submit and about live in `menu-tail`, shown only when the right-hand cluster runs out of
+        // room; neither is in a catalogue group.
         var groups = catalogues[..catalogues.IndexOf("menu-tail", StringComparison.Ordinal)];
 
         await Assert.That(groups).DoesNotContain("/submit");
+        await Assert.That(groups).DoesNotContain("/about");
         await Assert.That(catalogues).Contains("/submit");
+        await Assert.That(catalogues).Contains("/about");
     }
 
     [Test]

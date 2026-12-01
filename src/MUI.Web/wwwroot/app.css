@@ -421,10 +421,12 @@ header.site {
   moment the bar cannot. No number to keep in step with a translation, nothing to re-tune when a
   string changes, and a language nobody has measured yet is right on arrival.
 
-  What the reader gets in that band is a two-row bar rather than a menu, which is the trade: every
-  destination stays visible and in the same order, and the row that moves is the one that was being
-  clipped. Below the collapse width it is still one disclosure, because a menu is the right shape on
-  a phone whatever the language.
+  The wrap is now a safety net and not a layout. A second row was ruled out (2026-12-01), so the
+  ladder's widths are set where the widest measured locale still fits on one row: the nav collapses
+  into its menu at 1240px, and the group labels stay off until 1380, because Dutch needs 1214 for the
+  bar without them and 1342 with them. Swept 320–1700px in all five locales, signed in and out, one
+  row throughout. The wrap stays for a font or a translation nobody has measured, where a second row
+  beats a clipped link — if one appears, move the widths, don't take the wrap away.
 */
 header.site { flex-wrap: wrap; }
 header.site .mark { flex: 0 0 auto; }
@@ -671,9 +673,16 @@ header.site nav.account a.action.primary {
   destination — which is the whole point, and why the collapse at the end is a disclosure holding
   every link rather than a shorter bar.
 
-    step 1  group labels drop; the divider keeps the grouping
-    step 2  submit loses its border, becoming a plain link
-    step 3  both groups collapse into one `menu` disclosure
+    step 1  group labels drop; the divider keeps the grouping         (≤ 86.25em)
+    step 3  both groups collapse into one `menu` disclosure           (≤ 77.5em)
+    step 2  submit loses its border, becoming a plain link            (≤ 62.5em)
+    step 4  submit joins the menu                                     (≤ 43.75em)
+    step 4b about joins the menu                                      (≤ 33em)
+    step 4c the theme control is drawn as glyphs                      (≤ 25em)
+    step 5b the bar's own spacing tightens                            (≤ 22.5em)
+
+  Steps 1 and 3 are set by the widest locale rather than by English, so an English reader sees the
+  menu between 900 and 1240px where the bar would fit — the price of never wrapping.
 
   Budget every nav string at 1.4x the English width when reviewing a locale.
 */
@@ -713,7 +722,7 @@ header.site .nav-menu .menu-panel a:hover { background: var(--surface); text-dec
   moves to the leading edge. Scoped to the collapsed width: unscoped it drew a vertical accent bar
   and a tinted box down the side of the current item in the open bar.
 */
-@media (max-width: 56.25em) {
+@media (max-width: 77.5em) {
     header.site .nav-menu .menu-panel a.on {
         box-shadow: inset 2px 0 0 0 var(--accent);
         background: color-mix(in srgb, var(--accent) 10%, transparent);
@@ -731,13 +740,17 @@ header.site .nav-menu .menu-panel .nav-rule { display: none; }
   to avoid. Step 4 is where the bar drops it, so step 4 is where this picks it up.
 */
 header.site .menu-tail { display: none; flex-direction: column; gap: 2px; }
+header.site .menu-tail .menu-about { display: none; }
 
-@media (max-width: 40em) {
+@media (max-width: 43.75em) {
     header.site .menu-tail { display: flex; }
+}
+@media (max-width: 33em) {
+    header.site .menu-tail .menu-about { display: flex; }
 }
 
 @supports selector(::details-content) {
-    @media (min-width: 56.3125em) {
+    @media (min-width: 77.5625em) {
         header.site .nav-menu > summary { display: none; }
 
         /*
@@ -774,7 +787,7 @@ header.site .menu-tail { display: none; flex-direction: column; gap: 2px; }
       both at once would leave seven links in a row in no order anybody could name, which is the
       state this bar was rebuilt out of.
     */
-    @media (min-width: 56.3125em) and (max-width: 73.75em) {
+    @media (min-width: 77.5625em) and (max-width: 86.25em) {
         header.site .nav-label { display: none; }
         header.site .nav-menu .menu-panel { gap: 14px; }
         header.site .nav-menu .menu-panel > .nav-group { gap: 11px; }
@@ -788,7 +801,7 @@ header.site .menu-tail { display: none; flex-direction: column; gap: 2px; }
     header.site nav.account a.action:not(.primary):hover { color: var(--text); }
 }
 
-@media (max-width: 56.25em) {                     /* step 3 — one disclosure, every destination kept */
+@media (max-width: 77.5em) {                     /* step 3 — one disclosure, every destination kept */
     header.site .site-nav { justify-content: flex-start; }
 
     /*
@@ -808,10 +821,42 @@ header.site .menu-tail { display: none; flex-direction: column; gap: 2px; }
   because it is the one item at that end that changes what the site will let a reader do. Still no
   destination lost.
 */
-@media (max-width: 40em) {
+@media (max-width: 43.75em) {
     header.site { padding: 0 14px; gap: 12px; }
     header.site nav.account a.action:not(.primary) { display: none; }
     header.site form.theme { gap: 6px; }
+}
+
+/*
+  Step 4b — `about` follows `submit` into the menu. In German it is two words and 54px, and it was
+  the last thing between a 490px bar and a second row.
+*/
+@media (max-width: 33em) {
+    header.site nav.account a.about { display: none; }
+}
+
+/*
+  Step 4c — the theme control keeps all three choices and draws them as glyphs. Each word stays as
+  the button's accessible name and its tooltip; `automatisch hell dunkel` is 130px and the three
+  glyphs are about 70, which is what lets a 320px German bar stay one row.
+*/
+form.theme .theme-glyph { display: none; }
+@media (max-width: 25em) {
+    header.site form.theme .theme-word {
+        position: absolute;
+        width: 1px; height: 1px;
+        padding: 0; margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    header.site form.theme .theme-glyph { display: block; line-height: 0; }
+    header.site .reading > form.theme { gap: 2px; }
+    header.site form.theme button { padding: 2px; border-radius: 6px; }
+    header.site form.theme button[aria-pressed="true"] {
+        background: var(--raised);
+        box-shadow: inset 0 0 0 1px var(--line);
+    }
 }
 
 /*
@@ -830,6 +875,16 @@ header.site .menu-tail { display: none; flex-direction: column; gap: 2px; }
 }
 
 /*
+  Step 5b — the last few pixels on a 320px phone come out of the spacing. A signed-in Japanese bar
+  (`自分のゲーム`) was seven pixels short at 320 with everything above already spent.
+*/
+@media (max-width: 22.5em) {
+    header.site { padding: 0 4px; gap: 4px; }
+    header.site nav.account { gap: 4px; }
+    header.site .nav-menu > summary { gap: 3px; }
+}
+
+/*
   Step 6 — and the bar is measured in a language, not in English.
 
   Every step above was tuned against a bar reading "menu · about · submit · sign in · auto light
@@ -842,18 +897,12 @@ header.site .menu-tail { display: none; flex-direction: column; gap: 2px; }
   it, which is the property the whole ladder exists to keep.
 */
 /*
-  Step 7 — and on the narrowest phone the bar stops being one line, for whichever language needs it.
+  Step 7 — if the bar ever does wrap, the theme control keeps its trailing edge.
 
-  At 360px the German bar wants 412px: "mu*index · Menü ▾ · über uns · anmelden · auto hell dunkel".
-  Everything above this step spends decoration and the ladder has none left — and the item that fell
-  off the end was the theme control, clipped past `.shell`'s `overflow-x: clip` and so not merely
-  cramped but gone. A reader on a 360px phone in German could not change the theme at all.
-
-  No width triggers this and no language is named in it: the bar already wraps on content, so the
-  theme control takes a second row exactly where it stops fitting. German and Dutch reach it at 360
-  and English and Chinese do not, which is the ladder working rather than a rule about German. The
-  one thing set here is what happens *after* a wrap — the control keeps the trailing edge it has on
-  one line, so the bar does not appear to change its mind about which end it belongs to.
+  At 360px the German bar once wanted 412px and the theme control took a second row; steps 4b, 4c
+  and 5b now keep it on one. Should a wrap come back (see "The bar measures itself"), the control
+  keeps the trailing edge it has on one line, so the bar does not appear to change its mind about
+  which end it belongs to — and it is never clipped past `.shell`'s `overflow-x: clip`.
 */
 header.site .reading { margin-inline-start: auto; }
 
@@ -945,7 +994,7 @@ header.site .read-panel form.locale > label { flex-direction: column; align-item
   bar this branch started from and 134px with a caret added — the one band where this bar was *wider*
   than that one. Both steps happen at one width now, and the cluster is 105px there, as before.
 */
-@media (max-width: 56.25em) {
+@media (max-width: 77.5em) {
     header.site .read-menu { display: none; }
 }
 
@@ -956,7 +1005,7 @@ header.site .read-panel form.locale > label { flex-direction: column; align-item
 */
 header.site .menu-reading { display: none; flex-direction: column; gap: 2px; }
 
-@media (max-width: 56.25em) {
+@media (max-width: 77.5em) {
     header.site .menu-reading { display: flex; }
 }
 header.site .menu-reading .mirror { padding: 6px 10px; border-radius: 6px; color: var(--dim); }
