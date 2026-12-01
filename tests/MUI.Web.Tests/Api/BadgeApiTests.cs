@@ -45,6 +45,7 @@ public class BadgeApiTests
         var banner = await host.Client.GetStringAsync("/g/aardwolf/badge.svg");
 
         await Assert.That(declared).Contains("9 declared");
+        await Assert.That(declared).Contains("read 9m ago");
         await Assert.That(declared).DoesNotContain("9 now")
             .Because("nine is what the game says about itself, not what we counted");
         await Assert.That(declared).DoesNotContain("#35d29a");
@@ -52,9 +53,10 @@ public class BadgeApiTests
 
         await Assert.That(json.GetProperty("state").GetString()).IsEqualTo("declared");
         await Assert.That(json.GetProperty("count").GetInt32()).IsEqualTo(9);
-        await Assert.That(json.GetProperty("ageSeconds").GetDouble()).IsGreaterThanOrEqualTo(0);
-        await Assert.That(json.GetProperty("measuredAt").ValueKind).IsEqualTo(JsonValueKind.Null)
-            .Because("an instant named measuredAt beside a declared count would name a measurement nobody took");
+        await Assert.That(json.GetProperty("ageSeconds").GetDouble()).IsEqualTo(540d);
+        await Assert.That(json.GetProperty("measuredAt").GetDateTimeOffset())
+            .IsEqualTo(ApiHost.Now.AddMinutes(-9))
+            .Because("measuredAt dates the reading, and state says whose count it was");
 
         await Assert.That(measured).Contains("15 now");
 

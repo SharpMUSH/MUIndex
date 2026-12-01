@@ -92,11 +92,9 @@ public static class BadgeEndpoints
             reading.Description,
             reading.Age?.TotalSeconds,
 
-            // Null unless we measured it — gated on the same chip the reading is, so measuredAt never
-            // names a measurement nobody took.
-            game.PlayersNowProvenance is { IsMeasured: true } measured
-                ? measured.LastConfirmedAt
-                : null,
+            // When the count was last read — by us for a measured count, off the game's own report for
+            // a declared one; `state` says which. Null when there is no count's label to date.
+            game.PlayersNowProvenance?.LastConfirmedAt,
             game.LastReachableAt,
             ApiRoutes.Page(game.Slug),
             $"{ApiRoutes.Page(game.Slug)}/badge.svg"),
@@ -146,7 +144,7 @@ public static class BadgeEndpoints
 /// <summary>
 /// The badge as data (spec §8.5), for a site that would rather render its own.
 /// </summary>
-/// <remarks><see cref="Count"/> is null whenever there is no count; <see cref="State"/> says which case it is (<c>measured</c>, <c>declared</c>, <c>unknown</c>, <c>archived</c>), so a consumer can't coerce null to zero by accident or take a declared count for a measured one. <see cref="MeasuredAt"/> is set only for <c>measured</c>; a declared count's age is in <see cref="AgeSeconds"/>.</remarks>
+/// <remarks><see cref="Count"/> is null whenever there is no count; <see cref="State"/> says which case it is (<c>measured</c>, <c>declared</c>, <c>unknown</c>, <c>archived</c>), so a consumer can't coerce null to zero by accident or take a declared count for a measured one. <see cref="MeasuredAt"/> is when the count was last read, for <c>measured</c> and <c>declared</c> alike.</remarks>
 public sealed record BadgeView(
     string Slug,
     string Name,
