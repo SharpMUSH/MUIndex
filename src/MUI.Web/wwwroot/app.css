@@ -91,7 +91,7 @@
     --shadow: 0 1px 0 rgb(255 255 255 / 3%) inset, 0 4px 16px rgb(0 0 0 / 40%);
     --glow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
 
-    --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --sans: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
     /*
       Menlo, DejaVu Sans Mono and Liberation Mono are here for the block elements, not the letters.
       `ui-monospace` and "SFMono-Regular" resolve only in Safari, so a Mac reader in Chrome or Firefox
@@ -100,7 +100,7 @@
     */
     --mono: "Cascadia Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono",
         "Liberation Mono", monospace;
-    --kick: "JetBrains Mono", var(--mono);
+    --kick: "JetBrains Mono Variable", "JetBrains Mono", var(--mono);
 
     /*
       The same stack with the duospaced CJK faces appended, for the one place a game's own bytes are
@@ -423,9 +423,10 @@ header.site {
 
   The wrap is now a safety net and not a layout. A second row was ruled out (2026-12-01), so the
   ladder's widths are set where the widest measured locale still fits on one row: the nav collapses
-  into its menu at 1240px, and the group labels stay off until 1380, because Dutch needs 1214 for the
-  bar without them and 1342 with them. Swept 320–1700px in all five locales, signed in and out, one
-  row throughout. The wrap stays for a font or a translation nobody has measured, where a second row
+  into its menu at 1240px, and the group labels stay off until 1380. In Hanken Grotesk the widest bar
+  is Japanese signed in at 1198 without labels and Dutch signed in at 1296 with them; in a system
+  fallback font, for a reader whose browser never got the webfont, Dutch needs 1214 and 1342. Swept
+  320–1700px in all five locales, signed in and out, in both: one row throughout. The wrap stays for a font or a translation nobody has measured, where a second row
   beats a clipped link — if one appears, move the widths, don't take the wrap away.
 */
 header.site { flex-wrap: wrap; }
