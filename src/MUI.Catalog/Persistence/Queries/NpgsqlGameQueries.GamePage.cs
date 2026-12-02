@@ -146,7 +146,9 @@ public sealed partial class NpgsqlGameQueries
         return new GamePage(
             summary,
             Description: Winner(fields, "DESCRIPTION")?.Value,
-            Endpoints: endpoints
+            // Declared hostname, then names, then IP literals (EndpointOrder): host order alone put
+            // an Intermud-3 router's IP above the name the game asks to be reached at.
+            Endpoints: EndpointOrder.Sort(endpoints
                 .Select(e => new GameEndpointView(
                     e.Host,
                     e.Port,
@@ -158,8 +160,8 @@ public sealed partial class NpgsqlGameQueries
                     e.LastSeenAt,
                     SqlEnums.ToDb(e.State),
                     e.Path,
-                    e.SubProtocol))
-                .ToList(),
+                    e.SubProtocol)),
+                Winner(fields, "HOSTNAME")?.Value),
             ConnectScreen: Winner(fields, InternalFields.ConnectScreen)?.Value,
             ConnectScreenSuppressed: string.Equals(
                 Winner(fields, InternalFields.ConnectScreenSuppressed)?.Value,

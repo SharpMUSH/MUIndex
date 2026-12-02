@@ -91,8 +91,10 @@ else
                    is no logo. Current addresses first, then departed ones — rendered rather than
                    dropped, since §7.5's promise that nothing is deleted is invisible otherwise. Lines
                    rather than boxes: a bordered panel gave a hostname the furniture of a card on a
-                   page whose only framed thing is the connect screen. *@
-                @foreach (var e in Page.Endpoints.OrderByDescending(e => e.IsCurrent).ThenBy(e => e.Port))
+                   page whose only framed thing is the connect screen. Within each group, the
+                   catalogue's own order (EndpointOrder): the declared hostname, other names, then
+                   IP literals — a sort by port here would undo it. *@
+                @foreach (var e in Page.Endpoints.OrderByDescending(e => e.IsCurrent))
                 {
                     <p class="endpoint mono @(e.IsCurrent ? null : "former")" translate="no">
                         @* A WebSocket is a URL a web client dials, not a host and port to type into telnet. *@
