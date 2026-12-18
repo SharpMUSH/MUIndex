@@ -304,7 +304,9 @@ else
                             @foreach (var neighbour in group)
                             {
                                 <li class="@(neighbour.Present ? null : "former")">
-                                    <a href="@Http.Link($"/g/{neighbour.Slug}")">@neighbour.Name</a>
+                                    @* An emitted space, not a typed one: a bare space beside a code block is
+                                       dropped, and the name ran into "since …" with nothing between. *@
+                                    <a href="@Http.Link($"/g/{neighbour.Slug}")">@neighbour.Name</a>@(" ")
                                     @if (neighbour.Present)
                                     {
                                         <span class="faint">
