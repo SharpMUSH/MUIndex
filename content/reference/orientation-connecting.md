@@ -22,7 +22,13 @@ spending an evening in.
 
 Each game page lists the endpoints we have measured, and marks any where **TLS** was observed. A
 game with a TLS port is a game you can connect to encrypted; the port number is usually different
-from the plain one.
+from the plain one, and the system `telnet` cannot speak it, so use a client that does TLS.
+
+Some games also list a `ws://` or `wss://` address. That is telnet carried over a WebSocket, which is
+how a client running in a web browser can reach it. Where the server named the
+[mudstandards.org](https://mudstandards.org/websocket/) protocol it speaks there, the page's
+`WEBSOCKET` row says which, and a client that supports the standard can connect to that address directly. We list it
+only after a WebSocket handshake there succeeded.
 
 Where a game has several ports, they are frequently the same world reached different ways rather
 than different games. We list what we measured and do not guess at which is canonical.

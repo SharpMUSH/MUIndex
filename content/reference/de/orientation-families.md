@@ -42,9 +42,9 @@ automatisierte Systeme und viele menschliche — von der Spielleitung geführte 
 geschriebene Szenen, Bewerbungsverfahren —, weil die Leute, die spielen, auch die Leute sind, die
 bauen.
 
-PennMUSH, TinyMUSH, TinyMUX, RhostMUSH, CobraMUSH und AresMUSH stehen alle in dieser Linie, und
+PennMUSH, TinyMUSH, TinyMUX, RhostMUSH, CobraMUSH, AresMUSH und SharpMUSH stehen alle in dieser Linie, und
 keines von ihnen sagt das: MSSP kennt keinen Wert `MUSH`, den man veröffentlichen könnte, und außer
-PennMUSH veröffentlicht keines überhaupt MSSP. Sie zu gruppieren ist daher etwas, das wir tun, und
+PennMUSH und SharpMUSH veröffentlicht keines überhaupt MSSP. Sie zu gruppieren ist daher etwas, das wir tun, und
 nicht etwas, das wir lesen — weshalb [die MUSH-Spiele](/games?lineage=MUSH) überall, wo sie
 auftauchen, als *abgeleitet* gekennzeichnet sind.
 

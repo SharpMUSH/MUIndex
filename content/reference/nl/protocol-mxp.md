@@ -39,3 +39,10 @@ Servers die telnet-optie 91 aanboden in een handshake die we waargenomen hebben.
 over MXP onderhandeld dan over de out-of-bandprotocollen, deels doordat veel van zijn waarde
 gerealiseerd wordt door servers die de opmaak gewoon uitsturen en hopen, zonder ergens over te
 onderhandelen — en dat kunnen wij niet zien.
+
+Een server die MXP afspreekt, kan de client daarna met een `<SUPPORT>`-tag vragen wat hij
+ondersteunt, en sommige houden hun verbindingsscherm achter tot ze antwoord krijgen. CoffeeMUD wacht
+tot drie seconden. Wij antwoorden en claimen alleen `IMAGE`: een server die met MXP een afbeelding
+op zijn verbindingsscherm zet, kan die op de spelpagina laten tonen, opgehaald door deze site en
+vanaf hier geserveerd, nooit door je browser bij de host van het spel geladen. Al het andere
+waarnaar gevraagd wordt, slaan we af, omdat we niets anders weergeven.

@@ -37,3 +37,10 @@ careful about in the client tables in this section.
 Servers offering telnet option 91 in a handshake we observed. MXP is less commonly negotiated than
 the out-of-band protocols, partly because much of its value is realised by servers that simply emit
 the markup and hope, without negotiating at all — which we cannot see.
+
+A server that agrees MXP may then ask the client what it supports, with a `<SUPPORT>` tag, and some
+hold their connect screen back until they get an answer. CoffeeMUD waits up to three seconds. We
+answer, and claim only `IMAGE`: a server that places a picture on its connect screen with MXP can
+have it shown on the game page, fetched by this site and served from here, never loaded by your
+browser from the game's own host. Everything else asked about is declined, because we render
+nothing else.

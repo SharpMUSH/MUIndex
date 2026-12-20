@@ -46,7 +46,11 @@ public sealed record CodebaseFigures(int Listed, int Archived, IReadOnlyList<str
 /// </summary>
 /// <remarks>
 /// Measured only: every figure counts <c>capability.*.measured</c> (a server observed offering the
-/// option), never an MSSP assertion of the same. The complement is not a measurement — "12 of 40
+/// option), never an MSSP assertion of the same. TLS is the exception in where the measurement lives
+/// and not in what it is: nothing writes <c>capability.tls.measured</c>, because a TLS port is found by
+/// completing a handshake and recorded as an endpoint, so its figure counts the same games the
+/// listing's <c>tls</c> facet does. Reading the capability field for it published "0 observed" beside
+/// a listing that showed the games. The complement is not a measurement — "12 of 40
 /// offered CHARSET" does not mean the other 28 lack it, some are simply unprobed — so there is
 /// deliberately no "does not support" column to misread that gap as a fact about the game.
 /// </remarks>
@@ -69,8 +73,14 @@ public sealed record ProtocolFigures(int Offering, int Listed, IReadOnlyList<Pro
         // Default listing excludes archived games: this is a claim about what live servers speak.
         var games = await queries.ListAsync(new GameFilter(), cancellationToken);
 
-        bool Offers(GameSummary g) =>
-            g.MeasuredProtocols.Contains(protocol, StringComparer.OrdinalIgnoreCase);
+        var handshaken = IsTls(protocol)
+            ? (await queries.ListAsync(new GameFilter { Tls = true }, cancellationToken))
+                .Select(g => g.Id)
+                .ToHashSet()
+            : null;
+
+        bool Offers(GameSummary g) => handshaken?.Contains(g.Id)
+            ?? g.MeasuredProtocols.Contains(protocol, StringComparer.OrdinalIgnoreCase);
 
         var rows = new List<ProtocolByCodebase>();
 
@@ -93,6 +103,10 @@ public sealed record ProtocolFigures(int Offering, int Listed, IReadOnlyList<Pro
             games.Count,
             [.. rows.OrderByDescending(r => r.Offering).ThenBy(r => r.Codebase, StringComparer.OrdinalIgnoreCase)]);
     }
+
+    /// <summary>Whether this protocol is measured as an endpoint rather than as a capability field.</summary>
+    public static bool IsTls(string protocol) =>
+        string.Equals(protocol, "TLS", StringComparison.OrdinalIgnoreCase);
 }
 
 /// <summary>

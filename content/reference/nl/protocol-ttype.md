@@ -34,10 +34,17 @@ kunnen een server niet vragen wat hij anders zou doen.
 
 ## Wat een crawler hier verplicht is
 
-Een crawler maakt zichzelf via TTYPE bekend, en dat hoort ook. De onze doet dat, met een URL met
-informatie, zodat een beheerder die zijn logboeken leest kan achterhalen wie er verbinding met zijn
-spel gemaakt heeft en hoe hij ons kan vragen te stoppen. Een crawler die `ANSI` antwoordt en verder
-niets, is anoniem van opzet, en daar is geen goede reden voor.
+Een crawler maakt zichzelf via TTYPE bekend, en dat hoort ook. De onze antwoordt `MUINDEX-CRAWLER`,
+dan `MUINDEX`, dan `MTTS 9`, en geeft MNES dezelfde naam, zodat een beheerder die zijn logboeken
+leest kan achterhalen wie er verbinding met zijn spel gemaakt heeft, en op de pagina [over deze
+site](/about) hoe hij ons kan vragen te stoppen. Een crawler die `ANSI` antwoordt en verder niets,
+is anoniem van opzet, en daar is geen goede reden voor.
+
+TTYPE heeft een buur, NAWS (optie 31), waarmee de client zijn venstergrootte meldt. We bieden het
+elk spel aan, en aan een spel dat het aanneemt melden we 100 kolommen bij 24 rijen, de breedte
+waarop de site verbindingsschermen tekent. Zo breekt een spel dat afbreekt op het venster van zijn
+client af op de breedte waarop je het te zien krijgt. De 24 rijen zijn een gebruikelijk antwoord en
+geen meting van iets.
 
 ## Wat we meten
 

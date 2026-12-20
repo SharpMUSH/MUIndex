@@ -10,9 +10,14 @@ see-also: codebases/dikumud
 see-also: protocols/gmcp
 ---
 
-MCCP compresses the server-to-client stream with zlib. Version 1 is telnet option 85 and is
-effectively historical; **version 2** is option 86 and is what modern servers negotiate. After the
-server sends `IAC SB MCCP2 IAC SE`, every byte that follows is part of one continuous zlib stream.
+MCCP compresses the server-to-client stream with zlib. Version 1 is telnet option 85 and is mostly
+historical; **version 2** is option 86 and is what modern servers negotiate. After the server sends
+`IAC SB MCCP2 IAC SE`, every byte that follows is part of one continuous zlib stream.
+
+Mostly historical is not entirely. One line of GodWars-derived servers answers our request for
+version 2 by starting the stream behind version 1's marker, `IAC SB 85 WILL SE`. Until our library
+learned that marker, everything after those servers' banners was lost, including the MSSP report
+sent inside the compressed stream. A game page now shows such a stream as MCCP like any other.
 
 It is a real saving on a text protocol — MUD output compresses extremely well — and it is common in
 the Diku and LP families, where roughly a third of the codebases we surveyed negotiate it.
@@ -32,8 +37,8 @@ observe what those servers negotiated *after* compression started — so our rec
 capabilities understated them.
 
 It was fixed upstream. A follow-on defect — the inflater being re-created per read rather than kept
-for the connection, which fails partway through a large connect screen — is filed and open, and
-affects the tail of the largest screens.
+for the connection, which failed partway through a large connect screen — has since been fixed
+upstream as well.
 
 Two things a reader should take from this. **A protocol figure on this page is a measurement of our
 crawler as much as of the hobby**, and where we know it has been wrong we say so. And if you are

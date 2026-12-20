@@ -56,6 +56,14 @@ den Server, gemacht aus dem eigenen Schweigen des Crawlers. Wir senden `IAC DO M
 
 Es gibt eine ältere Variante, bei der ein Client am Anmeldebildschirm wörtlich die Zeile
 `MSSP-REQUEST` sendet. Wir haben sie gemessen: Von zwanzig versuchten Spielen antworteten drei — und
-alle drei antworteten auch auf Telnet-Option 70, sie erreichte also nichts, was die Option nicht
-schon erreichte. Acht Server lasen die Anfrage als **Charakternamen** und sagten das auch, wobei
-einer der Anmeldeversuche verbraucht wurde, die einem Fremden zustehen. Wir senden sie nicht.
+alle drei antworteten auch auf Telnet-Option 70. Acht Server lasen die Anfrage als
+**Charakternamen** und sagten das auch, wobei einer der Anmeldeversuche verbraucht wurde, die einem
+Fremden zustehen.
+
+Deshalb fragen wir sparsam. Eine Adresse, die über Option 70 berichtet hat, bekommt die Klartextform
+nie. Eine Adresse, die das nicht getan hat, bekommt **einen** Versuch, über eine eigene Verbindung
+nach der Messung, damit ein Server, der die Zeile als Namen liest und nach einem Passwort fragt,
+unseren nächsten Befehl nie in diese Eingabe getippt bekommt. Eine Adresse, die antwortet, wird bei
+späteren Besuchen wieder gefragt; eine, die nicht antwortet, nie wieder. Ein Bericht, der auf diesem
+Weg kommt, wird wie jeder andere MSSP-Bericht angezeigt, und er zählt nicht als Angebot von Option
+70, denn das hat der Server nicht gemacht.

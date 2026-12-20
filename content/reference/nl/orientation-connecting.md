@@ -21,9 +21,16 @@ controleren of een spel in de lucht is, en het verkeerde om er een avond in door
 
 ## Wat het adres op een spelpagina je vertelt
 
-Elke spelpagina somt de adressen op die we gemeten hebben, en markeert de adressen waarbij **TLS**
-waargenomen is. Een spel met een TLS-poort is een spel waarmee je versleuteld verbinding kunt maken;
-het poortnummer is meestal een ander dan dat van de gewone poort.
+Elke spelpagina somt de eindpunten op die we gemeten hebben, en markeert die waar **TLS** is
+waargenomen. Een spel met een TLS-poort is een spel waarmee je versleuteld kunt verbinden; het
+poortnummer verschilt meestal van het gewone, en de systeem-`telnet` spreekt het niet, dus gebruik
+een client die TLS doet.
+
+Sommige spellen vermelden ook een `ws://`- of `wss://`-adres. Dat is telnet over een WebSocket, en
+zo kan een client die in een webbrowser draait het spel bereiken. Waar de server het
+[mudstandards.org](https://mudstandards.org/websocket/)-protocol noemde dat hij daar spreekt, zegt
+de regel `WEBSOCKET` van de pagina welk, en een client die de standaard ondersteunt kan rechtstreeks
+met dat adres verbinden. We vermelden het pas nadat daar een WebSocket-handshake gelukt is.
 
 Waar een spel meerdere poorten heeft, is dat vaak dezelfde wereld die op verschillende manieren
 bereikt wordt en niet verschillende spellen. Wij vermelden wat we gemeten hebben en gokken niet welke

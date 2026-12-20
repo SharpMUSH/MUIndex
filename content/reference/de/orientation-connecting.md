@@ -23,7 +23,15 @@ um zu prüfen, ob ein Spiel antwortet, und das falsche, um einen Abend darin zu 
 
 Jede Spielseite führt die Endpunkte auf, die wir gemessen haben, und kennzeichnet jeden, bei dem
 **TLS** beobachtet wurde. Ein Spiel mit einem TLS-Port ist ein Spiel, zu dem Sie verschlüsselt
-verbinden können; die Portnummer ist meist eine andere als die des einfachen Ports.
+verbinden können; die Portnummer ist meist eine andere als die des einfachen Ports, und das
+System-`telnet` kann es nicht sprechen, also nehmen Sie einen Client, der TLS kann.
+
+Manche Spiele führen auch eine `ws://`- oder `wss://`-Adresse. Das ist Telnet, getragen über einen
+WebSocket, und so kann ein Client, der in einem Webbrowser läuft, das Spiel erreichen. Wo der Server
+das [mudstandards.org](https://mudstandards.org/websocket/)-Protokoll genannt hat, das er dort
+spricht, sagt die Zeile `WEBSOCKET` der Seite welches, und ein Client, der den Standard unterstützt,
+kann sich direkt mit dieser Adresse verbinden. Wir führen sie erst, nachdem dort ein
+WebSocket-Handshake gelungen ist.
 
 Wo ein Spiel mehrere Ports hat, sind das häufig verschiedene Wege zu derselben Welt und nicht
 verschiedene Spiele. Wir führen auf, was wir gemessen haben, und raten nicht, welcher der maßgebliche

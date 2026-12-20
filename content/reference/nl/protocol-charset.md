@@ -23,17 +23,24 @@ Een client moet raden, en de gebruikelijke gok is ASCII of Latin-1. Gok ASCII en
 wordt een vraagteken; gok Latin-1 op een UTF-8-server en elk letterteken met een accent wordt twee
 leestekens. Beide fouten zien eruit als de schuld van het spel en zijn dat niet.
 
-Voor een crawler bijt dit op één bepaalde plek. Onze eigen telnet-bibliotheek zet haar huidige
-codering standaard op ASCII, en die standaardwaarde is niet onschuldig — het is waarmee elke byte
-gedecodeerd wordt, voor elke server die nooit over CHARSET onderhandelt, en dat zijn de meeste.
-Daarom stellen we hem bewust zelf in.
+Voor een crawler bijt dit op één bepaalde plek: de meeste servers onderhandelen nooit over CHARSET,
+dus een crawler die decodeert met wat de onderhandeling heeft achtergelaten, gokt voor het grootste
+deel van de catalogus. Wij bewaren in plaats daarvan de bytes en beslissen één keer per sessie. Is
+alles wat de server stuurde welgevormde UTF-8, dan lezen we het als UTF-8; tekst in een oudere
+codering doet dat vrijwel nooit per ongeluk. Anders lezen we het als Latin-1, dat geen byte verliest
+en niets gokt, en een beheerder kan de juiste codering opgeven voor een spel waarvan het scherm in
+Big5 of een Cyrillische codepagina staat. Tussen oude coderingen kiezen we niet namens een spel.
 
-## De ene plek waar CHARSET niet komt
+## MSSP kan een andere codering hebben
 
-MSSP-veldnamen en -waarden worden als ASCII gedecodeerd, ongeacht waar CHARSET op uitkwam, want een
-subonderhandeling is een commando en geen tekst, en de specificatie beperkt CHARSET tot tekst. Dat is
-verdedigbaar conform en het is verliesgevend: een spel waarvan de MSSP-`NAME` `Café Noir` is, meldt
-`Caf? Noir`, en de oorspronkelijke bytes zijn weg voordat iets wat wij in de hand hebben ze ziet.
+Een MSSP-rapport reist in een subonderhandeling en niet in de tekst, en het is vaak in een andere
+editor geschreven, jaren later, dan de wereld die het beschrijft. Een Taiwanese LPMud met een
+verbindingsscherm in Big5 en een rapport in UTF-8 is een vorm die we meer dan eens gemeten hebben.
+Daarom wordt het rapport op zijn eigen bytes beoordeeld: een rapport dat welgevormde UTF-8 is en
+iets buiten ASCII bevat, wordt als UTF-8 gelezen, wat het scherm ook bleek te zijn, en een rapport
+dat niets bewijst, wordt net zo gelezen als het scherm.
 
-Zie je op deze site een verminkt teken in een opgegeven veld en niet in de uitvoer van het spel zelf,
-dan is dat de reden, en van onze kant valt het niet meer te herstellen.
+Zie je op deze site een verminkt teken in een opgegeven veld en niet in de eigen uitvoer van het
+spel, dan spreken het rapport en het scherm elkaar tegen op een manier die de bytes alleen niet
+beslechten. Dat is aan onze kant te verhelpen, door voor dat spel de codering van het rapport op te
+geven.

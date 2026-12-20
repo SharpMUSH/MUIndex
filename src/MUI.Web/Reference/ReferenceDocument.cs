@@ -112,9 +112,12 @@ public sealed record ReferenceDocument
     };
 
     /// <summary>The listing of games running this codebase — the same filter the count is taken over.</summary>
+    /// <remarks>TLS links the <c>tls</c> facet, which is what <see cref="ProtocolFigures"/> counts for it.</remarks>
     public string? GamesPath => Codebase is { } family
         ? $"/games?{FacetKeys.Codebase}={Uri.EscapeDataString(family)}"
         : Protocol is { } protocol
-            ? $"/games?protocol={Uri.EscapeDataString(protocol)}"
+            ? ProtocolFigures.IsTls(protocol)
+                ? $"/games?{FacetKeys.Tls}={FacetTokens.Yes}"
+                : $"/games?protocol={Uri.EscapeDataString(protocol)}"
             : null;
 }

@@ -40,8 +40,9 @@ That one design decision produced the culture. MUSHes tend to be sparse on autom
 dense on human ones — staff-run plots, written scenes, application processes — because the people
 playing are also the people building.
 
-PennMUSH, TinyMUSH, TinyMUX, RhostMUSH, CobraMUSH and AresMUSH are all in this line and none of
-them says so: MSSP has no `MUSH` value to publish, and all but PennMUSH publish no MSSP whatsoever.
+PennMUSH, TinyMUSH, TinyMUX, RhostMUSH, CobraMUSH, AresMUSH and SharpMUSH are all in this line and
+none of them says so: MSSP has no `MUSH` value to publish, and all but PennMUSH and SharpMUSH publish
+no MSSP whatsoever.
 Grouping them is therefore something we do rather than something we read, which is why
 [the MUSH games](/games?lineage=MUSH) is marked *derived* wherever it appears.
 

@@ -40,3 +40,10 @@ Server, die Telnet-Option 91 in einem von uns beobachteten Handshake angeboten h
 seltener ausgehandelt als die Out-of-Band-Protokolle, zum Teil deshalb, weil ein großer Teil seines
 Nutzens von Servern eingelöst wird, die die Auszeichnung einfach senden und hoffen, ohne überhaupt
 auszuhandeln — und das können wir nicht sehen.
+
+Ein Server, der MXP vereinbart, kann den Client danach mit einem `<SUPPORT>`-Tag fragen, was er
+unterstützt, und manche halten ihren Verbindungsbildschirm zurück, bis sie eine Antwort bekommen.
+CoffeeMUD wartet bis zu drei Sekunden. Wir antworten und beanspruchen nur `IMAGE`: Ein Server, der
+mit MXP ein Bild auf seinen Verbindungsbildschirm setzt, kann es auf der Spielseite zeigen lassen,
+von dieser Website abgerufen und von hier ausgeliefert, nie von Ihrem Browser beim Host des Spiels
+geladen. Alles andere, wonach gefragt wird, lehnen wir ab, weil wir nichts anderes darstellen.

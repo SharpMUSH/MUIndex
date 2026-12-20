@@ -123,6 +123,22 @@ public class ReferenceFiguresTests
         await Assert.That(page.GamesPath).IsEqualTo("/games?codebase=Evennia");
     }
 
+    [Test]
+    public async Task TheTlsFigureCountsTheGamesWeCompletedAHandshakeWith()
+    {
+        // Nothing writes capability.tls.measured: a TLS port is an endpoint. Read from the capability
+        // field, the page said "0 observed" beside a listing that showed the games.
+        var page = Library.Find(ReferenceKind.Protocol, "tls")!;
+        var queries = new FixtureGameQueries();
+
+        var figures = await ProtocolFigures.ReadAsync(queries, page.Protocol!, Library.OfKind(ReferenceKind.Codebase));
+        var listing = await queries.ListAsync(new GameFilter { Tls = true });
+
+        await Assert.That(listing.Count).IsGreaterThan(0).Because("a fixture with no TLS endpoint proves nothing");
+        await Assert.That(figures.Offering).IsEqualTo(listing.Count);
+        await Assert.That(page.GamesPath).IsEqualTo("/games?tls=yes");
+    }
+
     private static GameSummary Game(string slug, string? codebase, params string[] protocols) => new(
         Guid.NewGuid(), slug, slug, null, LifecycleState.Active, IsClaimed: false,
         PlayersNow: 0, codebase, protocols);

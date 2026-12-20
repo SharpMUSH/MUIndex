@@ -53,8 +53,16 @@ die voortkomt uit het zwijgen van de crawler zelf. Wij sturen `IAC DO MSSP` bij 
 
 ## De vorm in platte tekst
 
-Er bestaat een oudere variant waarin een client bij het inlogscherm letterlijk de regel
-`MSSP-REQUEST` stuurt. We hebben het gemeten: van de twintig geprobeerde spellen antwoordden er drie
-— en alle drie beantwoordden ook telnet-optie 70, dus het bereikte niets wat de optie niet al
-bereikte. Acht servers lazen het verzoek als een **personagenaam** en zeiden dat ook, waarmee een van
-de inlogpogingen opging die een vreemde krijgt. Wij sturen het niet.
+Er bestaat een oudere variant waarbij een client op het inlogscherm letterlijk de regel
+`MSSP-REQUEST` stuurt. We hebben het gemeten: van twintig geprobeerde spellen antwoordden er drie —
+en alle drie antwoordden ook op telnet-optie 70. Acht servers lazen het verzoek als een
+**personagenaam** en zeiden dat ook, waarmee een van de inlogpogingen opging die een vreemde
+toegestaan zijn.
+
+Dus vragen we het spaarzaam. Een adres dat via optie 70 gerapporteerd heeft, krijgt de
+platte-tekstvorm nooit. Een adres dat dat niet heeft gedaan, krijgt **één** poging, over een eigen
+verbinding na de meting, zodat een server die de regel als naam leest en om een wachtwoord vraagt,
+nooit ons volgende commando in die prompt getypt krijgt. Een adres dat antwoordt, wordt bij latere
+bezoeken opnieuw gevraagd; een adres dat niet antwoordt, nooit meer. Een rapport dat zo binnenkomt,
+wordt getoond als elk ander MSSP-rapport, en telt niet als een server die optie 70 aanbiedt, want
+dat deed hij niet.

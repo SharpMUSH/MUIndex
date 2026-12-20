@@ -10,10 +10,16 @@ see-also: codebases/dikumud
 see-also: protocols/gmcp
 ---
 
-MCCP comprimeert de stroom van server naar client met zlib. Versie 1 is telnet-optie 85 en is
-feitelijk historisch; **versie 2** is optie 86 en is waarover moderne servers onderhandelen. Nadat de
-server `IAC SB MCCP2 IAC SE` gestuurd heeft, hoort elke byte die volgt bij één doorlopende
+MCCP comprimeert de stroom van server naar client met zlib. Versie 1 is telnet-optie 85 en
+grotendeels historisch; **versie 2** is optie 86 en is wat moderne servers onderhandelen. Nadat de
+server `IAC SB MCCP2 IAC SE` heeft gestuurd, hoort elke byte die volgt bij één doorlopende
 zlib-stroom.
+
+Grotendeels historisch is niet helemaal. Eén lijn van GodWars-afstammelingen beantwoordt ons verzoek
+om versie 2 door de stroom te beginnen achter de markering van versie 1, `IAC SB 85 WILL SE`. Tot
+onze bibliotheek die markering kende, ging bij die servers alles na de banner verloren, ook het
+MSSP-rapport dat in de gecomprimeerde stroom wordt gestuurd. Een spelpagina toont zo'n stroom nu als
+MCCP, net als elke andere.
 
 Het is een echte besparing op een tekstprotocol — MUD-uitvoer laat zich uitzonderlijk goed
 comprimeren — en het is gangbaar in de Diku- en LP-families, waar ruwweg een derde van de codebases
@@ -34,9 +40,9 @@ codebases in ons onderzoek waren geraakt, en zolang het duurde konden we niet wa
 servers *na* het begin van de compressie onderhandelden — dus ons beeld van hun mogelijkheden stelde
 ze te laag voor.
 
-Het is upstream opgelost. Een vervolgdefect — de inflater die per leesbewerking opnieuw wordt
-aangemaakt in plaats van voor de duur van de verbinding bewaard te blijven, wat halverwege een groot
-verbindingsscherm misgaat — is gemeld en staat open, en treft de staart van de grootste schermen.
+Het is upstream opgelost. Een vervolgfout — de inflater werd per leesactie opnieuw aangemaakt in
+plaats van voor de verbinding bewaard, wat halverwege een groot verbindingsscherm misging — is
+inmiddels upstream ook opgelost.
 
 Twee dingen die een lezer hieruit mee moet nemen. **Een protocolcijfer op deze pagina is net zozeer
 een meting van onze crawler als van de hobby**, en waar we weten dat het fout is geweest, zeggen we

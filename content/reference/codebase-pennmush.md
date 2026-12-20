@@ -8,6 +8,7 @@ home: https://www.pennmush.org/
 see-also: codebases/tinymux
 see-also: codebases/rhostmush
 see-also: codebases/cobramush
+see-also: codebases/sharpmush
 see-also: mush-mud-muck-moo
 see-also: protocols/mssp
 ---
@@ -44,5 +45,5 @@ differ in ways that matter.
 
 ## SharpMUSH
 
-A .NET reimplementation aiming at PennMUSH compatibility is in development, by the same author as
-this site. Nothing on this page is measured from it, and it has no games in the catalogue.
+A .NET server that runs PennMUSH softcode, by the same author as this site. It is not a fork, and
+nothing on this page is measured from it; it has [its own page](/reference/codebases/sharpmush).

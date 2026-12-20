@@ -23,16 +23,23 @@ A client has to guess, and the usual guess is either ASCII or Latin-1. Guess ASC
 above 0x7F becomes a question mark; guess Latin-1 on a UTF-8 server and every accented character
 becomes two pieces of punctuation. Both failures look like the game's fault and are not.
 
-For a crawler this bites in a specific place. Our own telnet library defaults its current encoding to
-ASCII, and that default is not inert — it is what every byte is decoded with, for every server that
-never negotiates CHARSET, which is most of them. We seed it deliberately for that reason.
+For a crawler this bites in a specific place: most servers never negotiate CHARSET, so a crawler that
+decodes with whatever the negotiation left behind is guessing for most of the catalogue. We keep the
+bytes instead and decide once per session. If everything the server sent is well-formed UTF-8, we
+read it as UTF-8, which almost never happens by accident to text in an older encoding. Otherwise we
+read it as Latin-1, which loses no byte and guesses at nothing, and an operator can name the right
+encoding for a game whose screen is in Big5 or a Cyrillic code page. We do not choose between legacy
+encodings on a game's behalf.
 
-## The one place CHARSET does not reach
+## MSSP can be in a different encoding
 
-MSSP field names and values are decoded as ASCII regardless of what CHARSET settled on, because a
-subnegotiation is a command rather than text and the specification scopes CHARSET to text. That is
-arguably conformant and it is lossy: a game whose MSSP `NAME` is `Café Noir` reports `Caf? Noir`, and
-the original bytes are gone before anything we control sees them.
+An MSSP report travels in a subnegotiation rather than in the text, and it is often written in a
+different editor, years later, from the world it describes. A Taiwanese LPMud with a Big5 connect
+screen and a UTF-8 report is a shape we have measured more than once. So the report is judged on its
+own bytes: a report that is well-formed UTF-8 and contains anything beyond ASCII is read as UTF-8
+whatever the screen turned out to be, and one that proves nothing is read the same way as the
+screen.
 
 If you see a mangled character in a declared field on this site and not in the game's own output,
-that is why, and it is not recoverable from our side.
+the report and the screen disagree in a way the bytes alone do not settle. That can be fixed on our
+side, by stating the report's encoding for that game.

@@ -54,6 +54,12 @@ We send `IAC DO MSSP` on connect.
 
 There is an older variant in which a client sends the literal line `MSSP-REQUEST` at the login
 screen. We measured it: of twenty games tried, three answered — and all three also answered telnet
-option 70, so it reached nothing the option did not already reach. Eight servers read the request as
-a **character name** and said so, spending one of the login attempts a stranger is allowed. We do not
-send it.
+option 70. Eight servers read the request as a **character name** and said so, spending one of the
+login attempts a stranger is allowed.
+
+So we ask it sparingly. An address that has reported over option 70 is never sent the plaintext
+form. An address that has not gets **one** trial, on a connection of its own after the measurement,
+so a server that takes the line as a name and asks for a password never has our next command typed
+into that prompt. An address that answers is asked again on later visits; one that does not is not
+asked again. A report that arrives this way is shown like any other MSSP report, and it is not
+counted as the server offering option 70, because it did not.

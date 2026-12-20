@@ -33,10 +33,16 @@ cannot ask a server what it would do differently.
 
 ## What a crawler owes here
 
-A crawler identifies itself through TTYPE, and it should. Ours does, with an information URL, so an
-administrator reading their logs can find out who has been connecting to their game and how to ask
-us to stop. A crawler that answers `ANSI` and nothing else is anonymous by design, and there is no
-good reason for that.
+A crawler identifies itself through TTYPE, and it should. Ours answers `MUINDEX-CRAWLER`, then
+`MUINDEX`, then `MTTS 9`, and gives the same name to MNES, so an administrator reading their logs can
+find out who has been connecting to their game, and from the [about](/about) page, how to ask us to
+stop. A crawler that answers `ANSI` and nothing else is anonymous by design, and there is no good
+reason for that.
+
+TTYPE has a neighbour, NAWS (option 31), in which the client reports its window size. We offer it to
+every game, and to one that accepts we report 100 columns by 24 rows, the width the site draws connect screens at, so a game
+that wraps to its client's window wraps to the width you will see it at. The 24 rows are a
+conventional answer rather than a measurement of anything.
 
 ## What we measure
 
