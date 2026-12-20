@@ -2,7 +2,7 @@
 kind: client
 slug: blightmud
 title: Blightmud
-summary: A modern terminal client in Rust, with Lua scripting, built-in text-to-speech and a screen-reader mode that announces itself to the server.
+summary: A terminal client in Rust, with Lua scripting, built-in text-to-speech and a screen-reader mode that it reports to the server.
 home: https://github.com/Blightmud/Blightmud
 platform: Linux
 platform: macOS
@@ -22,26 +22,26 @@ see-also: clients/mudlet
 see-also: protocols/ttype
 ---
 
-Blightmud is a terminal client written in Rust, GPL 3, and among the most actively released clients
-in this section. Scripting is Lua. It is terminal-only: there is no native Windows build, and
-Windows users run it under WSL.
+Blightmud is a terminal client written in Rust under GPL 3, and one of the most frequently released
+clients in this section. Scripting is in Lua. It runs only in a terminal and has no native Windows
+build, so Windows users run it under WSL.
 
 ## Accessibility
 
-Blightmud has three distinct pieces here, which is more than a single row can carry:
+Blightmud has three separate accessibility features:
 
-- A **screen-reader-friendly mode** (`--reader-mode`, or the `reader_mode` setting) that changes the
-  terminal UI to something a reader can follow. It does not support the status area.
-- **Built-in text-to-speech**, as an optional compile, with a Lua API a script can use — including a
-  `tts.gag()` for suppressing a matched line from being spoken. The documentation is candid that
-  running its TTS alongside a screen reader is not always a happy combination.
-- **Automatic MTTS advertisement**: in reader mode or with TTS enabled, it adds
-  `MTTS_SCREEN_READER` to what it tells the server about itself, so a game that cares can adapt.
+- A **screen-reader mode** (`--reader-mode`, or the `reader_mode` setting) that changes the terminal
+  interface into something a screen reader can follow. It does not support the status area.
+- **Built-in text-to-speech**, an optional build feature with a Lua API for scripts, including
+  `tts.gag()` to stop a matched line from being spoken. The documentation says that running its TTS
+  alongside a screen reader does not always work well.
+- **Automatic MTTS reporting**: in reader mode, or with TTS on, it adds `MTTS_SCREEN_READER` to what
+  it tells the server about itself, so a game can adapt.
 
-As with TinTin++, no particular screen reader is named, so this is a documented mode rather than
-tested compatibility with a product.
+As with TinTin++, the documentation names no particular screen reader, so this is a documented mode
+rather than tested support for a specific product.
 
 ## Where the table says unknown
 
-**MXP**, **MSP** and **ATCP** appear nowhere in the project's README or its bundled help. **MCCP** is
-documented as v2; whether v1 is also handled we did not establish.
+**MXP**, **MSP** and **ATCP** do not appear in the project's README or built-in help. **MCCP** is
+documented as version 2; we did not establish whether version 1 also works.

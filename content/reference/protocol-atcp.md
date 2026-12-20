@@ -2,30 +2,28 @@
 kind: protocol
 slug: atcp
 title: ATCP
-summary: GMCP's predecessor. Out-of-band data with a looser payload, largely superseded, and still negotiated by servers that never removed it.
+summary: GMCP's predecessor. Out-of-band data with a looser format, mostly replaced, and still offered by servers that never removed it.
 protocol: ATCP
 see-also: protocols/gmcp
 see-also: protocols/msdp
 see-also: clients/mudlet
 ---
 
-ATCP — the Achaea Telnet Client Protocol — is telnet option 200, and it is where the idea of sending
-structured data alongside MUD text was first widely deployed. A server sends a module name and a
-payload; the client routes it.
+ATCP (the Achaea Telnet Client Protocol) is telnet option 200. It was the first widely deployed way
+to send structured data alongside MUD text: the server sends a module name and a payload, and the
+client routes it.
 
-Its payload format is looser than [GMCP](/reference/protocols/gmcp)'s JSON, which is essentially why
-GMCP replaced it. Clients that support ATCP now generally document it as deprecated and point you at
-GMCP instead.
+Its payload format is looser than [GMCP](/reference/protocols/gmcp)'s JSON, which is the main reason
+GMCP replaced it. Clients that still support ATCP usually mark it as deprecated and recommend GMCP.
 
-## Why it is still here
+## Why servers still offer it
 
-Because nothing breaks by leaving it on. A server that implemented ATCP in 2008 and added GMCP in
-2014 usually still negotiates both, and a client that supports both will take whichever it is
-offered.
+Leaving it on breaks nothing. A server that added ATCP in 2008 and GMCP in 2014 usually still
+offers both, and a client that supports both uses whichever it is offered.
 
-For a new implementation there is no reason to choose it.
+A new implementation has no reason to choose ATCP.
 
 ## What we measure
 
-Servers offering telnet option 200 in a handshake we observed. A low figure here is expected and is
-about age rather than about anything else.
+Servers that offered telnet option 200 in a handshake we observed. Expect a low figure here,
+because the protocol is old.

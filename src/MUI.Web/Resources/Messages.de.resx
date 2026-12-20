@@ -2462,7 +2462,7 @@
     <value>Referenz</value>
   </data>
   <data name="reference.lede" xml:space="preserve">
-    <value>Was die Codebases sind, was die Clients tun und was die Protokolle bedeuten. Von Hand geschrieben und im Repository neben dem Crawler abgelegt — kein Wiki, und auf dieser Seite gibt es nichts zu bearbeiten. Jede {number} hier ist etwas anderes: Sie stammt aus dem Katalog und wird bei jedem Aufruf der Seite neu berechnet.</value>
+    <value>Was die Codebases sind, was die Clients tun und was die Protokolle bedeuten. Wir schreiben diese Seiten von Hand und legen sie im Repository neben dem Crawler ab; es ist also kein Wiki, und hier lässt sich nichts bearbeiten. Der Text ist von uns, aber jede {number} auf diesen Seiten stammt aus dem Katalog und wird bei jedem Aufruf der Seite neu berechnet.</value>
   </data>
   <data name="reference.lede.number" xml:space="preserve">
     <value>Zahl</value>

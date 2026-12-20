@@ -2,7 +2,7 @@
 kind: codebase
 slug: tinymux
 title: TinyMUX
-summary: The other big MUSH server. Softcode close enough to PennMUSH's to argue about, no MSSP at all, and a pre-login WHO that works.
+summary: The other big MUSH server. Softcode close to PennMUSH's, no MSSP, and a working pre-login WHO.
 codebase: TinyMUX
 home: https://www.tinymux.org/
 see-also: codebases/pennmush
@@ -11,26 +11,24 @@ see-also: codebases/rhostmush
 see-also: mush-mud-muck-moo
 ---
 
-TinyMUX is the second of the two servers most established roleplay MUSHes run, and for many
-players the choice between it and PennMUSH is a matter of which one their game's staff learned
-first. Versions read as `2.12` and similar.
+TinyMUX is the other server that most established roleplay MUSHes run. For many players, whether a
+game uses it or PennMUSH comes down to which one the staff learned first. Versions look like `2.12`.
 
-Like PennMUSH it descends from TinyMUSH, and its softcode is close enough that a builder moving
-between the two is translating rather than relearning. The differences are real — function
-libraries, some parsing corners, the `@`-command set — and are exactly the kind of thing that makes
-moving a database between them a project rather than an export.
+Like PennMUSH it descends from TinyMUSH. Its softcode is close enough that a builder moving between
+the two is translating rather than starting over. There are real differences in the function
+libraries, some parsing edge cases and the `@`-command set, and they are why moving a database
+between the two is a project rather than an export.
 
 ## What it looks like from outside
 
-**No MSSP.** TinyMUX offers the option not at all, which puts it with AresMUSH, MUCK, RhostMUSH,
-CobraMUSH and TinyMUSH on the side of the hobby that an MSSP-only directory simply cannot see. Its
-player count comes from a `WHO` at the login screen, which it answers with a plain count.
+**No MSSP.** TinyMUX does not offer it at all. Along with AresMUSH, MUCK, RhostMUSH, CobraMUSH and
+TinyMUSH, it is invisible to a directory that relies only on MSSP. Its player count comes from a
+login-screen `WHO`, which it answers with a plain count.
 
-It does negotiate CHARSET, which is how it comes out ahead of most of its relatives on non-ASCII
-text.
+It does negotiate CHARSET, so it handles non-ASCII text better than most of its relatives.
 
 ## Where the counts come from
 
-If you are comparing this site's number for a TinyMUX game against another directory's, note that
-we read the login-screen `WHO` and most crawlers do not. A directory built on MSSP alone reports
-these games as having no count at all, or does not list them.
+If you compare this site's number for a TinyMUX game with another directory's, note that we read
+the login-screen `WHO` and most crawlers do not. A directory built only on MSSP shows these games
+with no count, or leaves them out.

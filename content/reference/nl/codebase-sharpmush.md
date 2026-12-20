@@ -2,7 +2,7 @@
 kind: codebase
 slug: sharpmush
 title: SharpMUSH
-summary: Een MUSH-server, geschreven in C# op .NET, die PennMUSH-softcode draait, van dezelfde auteur als deze site, wat deze pagina vóór al het andere zegt.
+summary: Een MUSH-server, geschreven in C# op .NET, die PennMUSH-softcode draait. De auteur beheert ook deze site.
 codebase: SharpMUSH
 home: https://sharpmush.com/
 see-also: codebases/pennmush
@@ -12,7 +12,7 @@ see-also: connecting
 
 SharpMUSH wordt geschreven door dezelfde persoon die deze site beheert. Alles wat hieronder gemeten
 is, komt van de crawler, net als op elke andere codebasepagina, en de spellen die het draaien worden
-vermeld volgens dezelfde regels als elk ander spel. Lees de rest met dat in gedachten.
+vermeld volgens dezelfde regels als elk ander spel.
 
 Het is een MUSH-server, vanaf nul geschreven in C# op .NET, en geen fork van iets. Hij draait
 PennMUSH-softcode, met de verschillen die zijn eigen documentatie opsomt, en importeert databases

@@ -8,45 +8,44 @@ see-also: protocols/tls
 see-also: protocols/charset
 ---
 
-Every game listed here answers on a **host and a port**, and the protocol underneath is telnet —
-which in practice means a raw TCP connection with a small amount of optional negotiation on top.
+Every game listed here answers on a **host and a port**, and the protocol is telnet. In practice
+that means a plain TCP connection with a little optional negotiation on top.
 
     telnet mush.pennmush.org 4201
 
-That works, and on many systems it is already installed. It is also a poor way to play: the system
-`telnet` has no local echo control worth the name, no logging, no history, and it will mangle
-anything above ASCII. It is the right tool for checking that a game is up and the wrong one for
-spending an evening in.
+That works, and many systems already have `telnet` installed. It is a poor way to play, though: it
+has no useful echo control, no logging and no history, and it mangles anything outside ASCII. Use it
+to check that a game answers, and use a MU\* client to play.
 
 ## What the address on a game page tells you
 
-Each game page lists the endpoints we have measured, and marks any where **TLS** was observed. A
-game with a TLS port is a game you can connect to encrypted; the port number is usually different
-from the plain one, and the system `telnet` cannot speak it, so use a client that does TLS.
+Each game page lists the endpoints we have measured and marks the ones where we observed **TLS**.
+You can connect to a TLS port encrypted. It usually has a different number from the plain port, and
+the system `telnet` cannot speak it, so you need a client that supports TLS.
 
-Some games also list a `ws://` or `wss://` address. That is telnet carried over a WebSocket, which is
-how a client running in a web browser can reach it. Where the server named the
+Some games also list a `ws://` or `wss://` address. That is telnet carried over a WebSocket, which
+lets a client running in a web browser connect. If the server named the
 [mudstandards.org](https://mudstandards.org/websocket/) protocol it speaks there, the page's
-`WEBSOCKET` row says which, and a client that supports the standard can connect to that address directly. We list it
-only after a WebSocket handshake there succeeded.
+`WEBSOCKET` row says which, and a client that supports that standard can connect to the address
+directly. We list a WebSocket address only after a handshake there has succeeded.
 
-Where a game has several ports, they are frequently the same world reached different ways rather
-than different games. We list what we measured and do not guess at which is canonical.
+When a game has several ports, they are often the same world reached in different ways rather than
+different games. We list what we measured and do not guess which one is the main one.
 
 ## Choosing a client
 
-The [clients](/reference) section has a page each, with a capability table. The three things worth
-checking before you install anything:
+The [clients](/reference) section has a page for each client, with a capability table. Check three
+things before you install one:
 
-- **Does it do UTF-8?** If the game is not English-only, this will come up on your first evening.
-- **Does it do TLS?** Only matters if the game offers it, but several now do.
-- **If you use a screen reader, does the project document support for it?** This is the row most
-  often missing from client comparisons, so it is the first row of ours — and where nobody has
-  established an answer, it says *unknown*.
+- **Does it handle UTF-8?** If the game is not English-only, you will need it on your first evening.
+- **Does it support TLS?** This only matters if the game offers TLS, but several do.
+- **If you use a screen reader, does the project document support for it?** Client comparisons
+  often leave this out, so it is the first row of ours. Where nobody has established an answer, it
+  says *unknown*.
 
 ## If nothing answers
 
-A game that does not answer is not necessarily gone. Games move hosts, DNS lapses, and firewalls
-have opinions. This site keeps every game it has ever measured — including the ones that stopped
-answering years ago — and keeps knocking weekly, so the [archive](/archive) is the place to look
-before concluding anything.
+A game that does not answer may still exist. Games move hosts, domain names lapse, and firewalls
+block connections. This site keeps every game it has measured, including ones that stopped
+answering years ago, and keeps trying them. Check the [archive](/archive)
+before you decide a game is gone.

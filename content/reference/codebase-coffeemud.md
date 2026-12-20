@@ -2,28 +2,25 @@
 kind: codebase
 slug: coffeemud
 title: CoffeeMUD
-summary: A MUD server in Java, with the largest MSSP report of anything we have probed and an unusually broad protocol surface.
+summary: A MUD server in Java, with the largest MSSP report we have measured and support for many protocols.
 codebase: CoffeeMUD
 home: https://www.coffeemud.net/
 see-also: codebases/dikumud
 see-also: protocols/mssp
 ---
 
-CoffeeMUD is a Java MUD server with an unusually wide feature surface — it ships with its own web
-server, mail, forums and a large class and skill system, and it is one of the few servers in the
-hobby not written in C.
+CoffeeMUD is a MUD server written in Java, which makes it one of the few in the hobby not written
+in C. It has a lot of built-in features, including its own web server, mail, forums and a large
+class and skill system.
 
-It is actively maintained, which by the standards of this part of the catalogue is worth saying out
-loud.
+It is still actively maintained, which is uncommon among the servers in this section.
 
 ## What it looks like from outside
 
-MSSP and **MCCP2**, and CoffeeMUD is one of only three servers out of twenty we tried that also
-answered the *plaintext* `MSSP-REQUEST` form — a variant that predates the telnet option and is
-still occasionally seen.
+MSSP and **MCCP2**. CoffeeMUD was one of three servers, out of twenty we tried, that also answered
+the *plaintext* `MSSP-REQUEST` form, an older variant that some servers still support.
 
-Its MSSP report is the largest we have measured: **47 fields**, including `PORT` reported nine
-separate times for nine separate ports. That is not a malformation. MSSP variables are lists, and a
-crawler that flattens a multi-valued `PORT` into one string produces the integer `80234201` out of
-`"80" "23" "4201"` — which is a bug this project shipped and fixed, and the reason the parser here
-keeps values as lists throughout.
+Its MSSP report is the largest we have measured, at **47 fields**, and it lists `PORT` nine times
+for nine ports. That is valid: MSSP variables can hold lists. A crawler that joins a multi-valued
+`PORT` into one string turns `"80" "23" "4201"` into the number `80234201`. This project shipped
+that bug and fixed it, and the parser now keeps values as lists throughout.

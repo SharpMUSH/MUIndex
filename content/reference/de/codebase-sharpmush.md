@@ -2,7 +2,7 @@
 kind: codebase
 slug: sharpmush
 title: SharpMUSH
-summary: Ein MUSH-Server, in C# auf .NET geschrieben, der PennMUSH-Softcode ausführt, von demselben Autor wie diese Website, was diese Seite vor allem anderen sagt.
+summary: Ein MUSH-Server, in C# auf .NET geschrieben, der PennMUSH-Softcode ausführt. Sein Autor betreibt auch diese Website.
 codebase: SharpMUSH
 home: https://sharpmush.com/
 see-also: codebases/pennmush
@@ -12,7 +12,7 @@ see-also: connecting
 
 SharpMUSH wird von derselben Person geschrieben, die diese Website betreibt. Alles Gemessene unten
 stammt vom Crawler, genau wie auf jeder anderen Codebase-Seite, und die Spiele, die es nutzen,
-werden nach denselben Regeln geführt wie jedes andere Spiel. Lesen Sie den Rest in diesem Wissen.
+werden nach denselben Regeln geführt wie jedes andere Spiel.
 
 Es ist ein MUSH-Server, von Grund auf in C# auf .NET geschrieben, und kein Fork von irgendetwas. Er
 führt PennMUSH-Softcode aus, mit den Unterschieden, die seine eigene Dokumentation auflistet, und

@@ -2,7 +2,7 @@
 kind: codebase
 slug: aresmush
 title: AresMUSH
-summary: A modern roleplay server written in Ruby, with a web front end and scene tools built in rather than softcoded.
+summary: A roleplay server written in Ruby, with a web portal and scene tools built in rather than written in softcode.
 codebase: AresMUSH
 home: https://aresmush.com/
 see-also: collaborative-roleplay
@@ -10,24 +10,22 @@ see-also: codebases/pennmush
 see-also: codebases/evennia
 ---
 
-AresMUSH is the newest server in wide use aimed squarely at **collaborative roleplay**, and it takes
-a different position from the TinyMUSH line it succeeds. Where a PennMUSH game builds its scene
-system, its character sheets and its job queue out of softcode written by whoever was around, Ares
-ships those as features and expects a game's staff to configure rather than program them.
+AresMUSH is the newest widely used server built for **collaborative roleplay**, and it works
+differently from the TinyMUSH line before it. A PennMUSH game builds its scene system, character
+sheets and job queue in softcode written by whoever was on staff at the time. Ares ships those as
+features, and a game's staff configure them instead of programming them.
 
-It comes with a **web portal** — character wikis, scene logs, forums and the game itself, all
-reachable from a browser — which for a genre where people read the logs afterwards is a substantial
-difference in kind rather than in degree.
+It includes a **web portal** with character wikis, scene logs, forums and the game itself, all in a
+browser. In a part of the hobby where people read scene logs afterwards, that matters a lot.
 
-Configuration is in YAML; extensions are Ruby plugins. There is no in-game programming language for
-players, which is the trade: less rope, less rope-related injury, and less of the improvisational
-building culture that the MUSH line is named for.
+Configuration is in YAML, and extensions are Ruby plugins. Players get no in-game programming
+language. That is safer and simpler, and it gives up much of the improvised building that MUSHes
+are known for.
 
 ## What it looks like from outside
 
-No MSSP. It answers a pre-login `WHO`, and the answer is a **per-player list** rather than a bare
-number, which our parser counts by structure. No telnet options were negotiated on the game we
-measured.
+No MSSP. It answers a pre-login `WHO` with a **list of players** rather than a single number, and
+our parser counts the entries. The game we measured negotiated no telnet options.
 
-If you are choosing between this and PennMUSH for a new roleplay game, the question is roughly
-whether you want a system you configure or a system you write.
+If you are choosing between Ares and PennMUSH for a new roleplay game, the main question is whether
+you want to configure a system or write one.

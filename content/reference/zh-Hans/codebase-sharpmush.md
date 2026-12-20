@@ -2,7 +2,7 @@
 kind: codebase
 slug: sharpmush
 title: SharpMUSH
-summary: 一台用 C# 在 .NET 上写成、运行 PennMUSH 软代码的 MUSH 服务器，作者与本站相同，本页先把这一点说在前面。
+summary: 一台用 C# 在 .NET 上写成、运行 PennMUSH 软代码的 MUSH 服务器。它的作者也运营本站。
 codebase: SharpMUSH
 home: https://sharpmush.com/
 see-also: codebases/pennmush
@@ -10,7 +10,7 @@ see-also: protocols/mssp
 see-also: connecting
 ---
 
-SharpMUSH 的作者就是运营本站的那个人。下面凡是实测的内容，都和其他每个代码库页面一样来自爬虫，运行它的游戏也按和其他任何游戏相同的规则收录。请带着这一点读下去。
+SharpMUSH 的作者就是运营本站的那个人。下面凡是实测的内容，都和其他每个代码库页面一样来自爬虫，运行它的游戏也按和其他任何游戏相同的规则收录。
 
 它是一台从零开始用 C# 在 .NET 上写成的 MUSH 服务器，不是任何东西的分叉。它运行 PennMUSH 软代码，差异列在它自己的文档里，并能导入 PennMUSH、TinyMUX 和 RhostMUSH 的数据库。除了 telnet 端口，它还自带一个网页门户和一个 Discord 桥接，所以同一个游戏可以从 MU\* 客户端、浏览器和 Discord 频道里玩。
 

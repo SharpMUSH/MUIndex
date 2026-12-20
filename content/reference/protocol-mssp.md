@@ -2,7 +2,7 @@
 kind: protocol
 slug: mssp
 title: MSSP
-summary: The Mud Server Status Protocol — how a game tells a crawler about itself. Everything it reports is declared, not measured, and this site keeps the two apart.
+summary: The Mud Server Status Protocol, how a game describes itself to a crawler. Everything it reports is declared rather than measured, and this site labels it that way.
 protocol: MSSP
 home: https://www.mudhalla.net/tintin/protocols/mssp/
 see-also: protocols/gmcp
@@ -10,56 +10,54 @@ see-also: codebases/dikumud
 see-also: codebases/pennmush
 ---
 
-MSSP is telnet option 70. A crawler sends `IAC DO MSSP`; a server that supports it replies with a
-table of name/value pairs describing itself — name, player count, codebase, uptime, hostname, port,
-genre, and whatever else it cares to publish.
+MSSP is telnet option 70. A crawler sends `IAC DO MSSP`, and a server that supports it replies with
+a table of names and values describing itself: name, player count, codebase, uptime, hostname,
+port, genre, and anything else it chooses to publish.
 
-It is the closest thing this hobby has to a machine-readable directory entry, and it is the reason
-several directories exist at all.
+It is the nearest thing the hobby has to a machine-readable directory entry, and several
+directories are built on it.
 
-## Everything in an MSSP report is an assertion
+## Everything in an MSSP report is a claim
 
-This is the point on which this site differs from every incumbent. An MSSP report is the game
-*telling you* about itself. `GMCP 1` in an MSSP table means somebody typed `1` into a configuration
-file, possibly in 2011. It is not evidence that the server offers GMCP, and the two disagree often
-enough to be interesting.
+This is where this site differs from other directories. An MSSP report is the game *telling you*
+about itself. `GMCP 1` in an MSSP table means someone typed `1` into a configuration file, possibly
+in 2011. It is not evidence that the server offers GMCP, and the two disagree often enough to be
+worth showing.
 
-So MSSP-derived facts are labelled **declared** here, and where we can measure the same fact — a
-capability, by seeing whether the option is actually negotiated — both are shown, side by side, with
-an age on each. A game whose MSSP has declared GMCP for six years and has never once offered it in a
-handshake is a fact worth knowing, and there is nowhere else you can find it.
+So facts taken from MSSP are labelled **declared** here. Where we can measure the same fact, for
+example by seeing whether a capability is actually negotiated, the site shows both side by side,
+each with its age. If a game's MSSP has declared GMCP for six years and the server has never offered
+it in a handshake, you can see that here and nowhere else.
 
-The one field we deliberately do not credit at all is `CREATED`. It is a single hand-typed line, and
-crediting it toward anything would make that thing trivially gameable.
+The one field we do not use for anything is `CREATED`. It is a single hand-typed line, and using it
+for anything would make that thing easy to game.
 
 ## Who answers it
 
-MSSP is the **Diku and LP** answer. In our own 38-codebase survey, 28 published a player count
-through MSSP and seven through a login-screen `WHO`, and only two did both — the two families are
-very nearly disjoint. AresMUSH, TinyMUX, MUCK, RhostMUSH, CobraMUSH and TinyMUSH offer no MSSP
-whatsoever.
+MSSP is mostly a **Diku and LP** feature. In our 38-codebase survey, 28 published a player count
+through MSSP and seven through a login-screen `WHO`, and only two did both, so the two groups barely
+overlap. AresMUSH, TinyMUX, MUCK, RhostMUSH, CobraMUSH and TinyMUSH offer no MSSP at all.
 
-That is the empirical case for probing four layers rather than one: **a crawler built on MSSP alone
-cannot see most of the MUSH family**, which is a large part of the hobby and most of this site's
-intended audience.
+That is why we check four layers rather than one: **a crawler that relies only on MSSP cannot see
+most of the MUSH family**, which is a large part of the hobby and much of this site's audience.
 
-## Ask, do not wait
+## Ask instead of waiting
 
-A great many servers that fully support MSSP will never volunteer it — they answer `IAC DO MSSP` and
-say nothing otherwise. A crawler that opens with `IAC WILL NAWS` and waits therefore reports those
-games as publishing nothing, which is a claim about the server made out of the crawler's own silence.
-We send `IAC DO MSSP` on connect.
+Many servers that fully support MSSP never send it unprompted. They answer `IAC DO MSSP` and stay
+silent otherwise. A crawler that opens with `IAC WILL NAWS` and waits will report those games as
+publishing nothing, which turns the crawler's silence into a claim about the server. We send
+`IAC DO MSSP` when we connect.
 
 ## The plaintext form
 
-There is an older variant in which a client sends the literal line `MSSP-REQUEST` at the login
-screen. We measured it: of twenty games tried, three answered — and all three also answered telnet
-option 70. Eight servers read the request as a **character name** and said so, spending one of the
-login attempts a stranger is allowed.
+An older variant has the client send the literal line `MSSP-REQUEST` at the login screen. We tested
+it on twenty games. Three answered, and all three also answered telnet option 70. Eight servers
+read the request as a **character name** and said so, using up one of the login attempts a stranger
+gets.
 
-So we ask it sparingly. An address that has reported over option 70 is never sent the plaintext
-form. An address that has not gets **one** trial, on a connection of its own after the measurement,
-so a server that takes the line as a name and asks for a password never has our next command typed
-into that prompt. An address that answers is asked again on later visits; one that does not is not
-asked again. A report that arrives this way is shown like any other MSSP report, and it is not
-counted as the server offering option 70, because it did not.
+So we use it sparingly. An address that has reported over option 70 never gets the plaintext form.
+An address that has not gets **one** try, on a separate connection after the measurement. That way,
+if a server takes the line as a name and asks for a password, our next command never lands in that
+password prompt. An address that answers is asked again on later visits, and one that does not is
+never asked again. A report that arrives this way is shown like any other MSSP report, and we do not
+count it as the server offering option 70, because it did not.

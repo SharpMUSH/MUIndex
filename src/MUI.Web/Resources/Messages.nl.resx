@@ -2462,7 +2462,7 @@
     <value>Naslag</value>
   </data>
   <data name="reference.lede" xml:space="preserve">
-    <value>Wat de codebases zijn, wat de clients doen, en wat de protocollen betekenen. Met de hand geschreven en in de repository naast de crawler bewaard — geen wiki, en er valt op deze pagina niets te bewerken. Elk {number} hier is iets anders: het komt uit de catalogus en wordt opnieuw berekend telkens als de pagina geladen wordt.</value>
+    <value>Wat de codebases zijn, wat de clients doen en wat de protocollen betekenen. We schrijven deze pagina's met de hand en bewaren ze in de repository naast de crawler, dus dit is geen wiki en hier valt niets te bewerken. De tekst is van ons, maar elk {number} op deze pagina's komt uit de catalogus en wordt opnieuw berekend telkens als je de pagina laadt.</value>
   </data>
   <data name="reference.lede.number" xml:space="preserve">
     <value>getal</value>
