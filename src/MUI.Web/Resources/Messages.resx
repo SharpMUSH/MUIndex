@@ -3420,7 +3420,7 @@
     <comment>THE REFERENCE SECTION'S CHROME</comment>
   </data>
   <data name="reference.lede" xml:space="preserve">
-    <value>What the codebases are, what the clients do, and what the protocols mean. Written by hand and kept in the repository beside the crawler — not a wiki, and there is nothing on this page to edit. Every {number} here is a different thing: it comes from the catalogue and is recomputed each time you load the page.</value>
+    <value>What the codebases are, what the clients do, and what the protocols mean. We write these pages by hand and keep them in the repository with the crawler, so this is not a wiki and nothing here can be edited. The prose is ours, but every {number} on these pages comes from the catalogue and is recalculated each time you load the page.</value>
     <comment>THE REFERENCE SECTION'S CHROME</comment>
   </data>
   <data name="reference.lede.number" xml:space="preserve">

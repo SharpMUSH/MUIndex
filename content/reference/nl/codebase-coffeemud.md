@@ -2,7 +2,7 @@
 kind: codebase
 slug: coffeemud
 title: CoffeeMUD
-summary: Een MUD-server in Java, met het grootste MSSP-rapport van alles wat we gepeild hebben en een ongewoon breed protocoloppervlak.
+summary: Een MUD-server in Java, met het grootste MSSP-rapport in ons onderzoek van juli 2026 en een ongewoon breed protocoloppervlak.
 codebase: CoffeeMUD
 home: https://www.coffeemud.net/
 see-also: codebases/dikumud
@@ -22,7 +22,7 @@ MSSP en **MCCP2**, en CoffeeMUD is een van de slechts drie servers van de twinti
 die ook de *platte-tekstvorm* `MSSP-REQUEST` beantwoordde — een variant die ouder is dan de
 telnet-optie en die je nog af en toe tegenkomt.
 
-Zijn MSSP-rapport is het grootste dat we gemeten hebben: **47 velden**, waaronder `PORT` dat negen
+Zijn MSSP-rapport was het grootste in ons onderzoek van juli 2026: **47 velden**, waaronder `PORT` dat negen
 keer afzonderlijk gemeld wordt voor negen afzonderlijke poorten. Dat is geen misvorming.
 MSSP-variabelen zijn lijsten, en een crawler die een meerwaardige `PORT` platslaat tot één string
 produceert het getal `80234201` uit `"80" "23" "4201"` — een bug die dit project heeft uitgeleverd

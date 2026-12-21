@@ -2,7 +2,7 @@
 kind: protocol
 slug: charset
 title: CHARSET
-summary: RFC 2066's telnet option for agreeing an encoding. The reason a game's accented names survive the trip, and the source of some subtle failures when it is absent.
+summary: RFC 2066's telnet option for agreeing on a text encoding. It is why accented names arrive intact, and its absence causes some subtle failures.
 protocol: CHARSET
 home: https://www.rfc-editor.org/rfc/rfc2066
 see-also: protocols/ttype
@@ -10,29 +10,35 @@ see-also: connecting
 see-also: codebases/tinymux
 ---
 
-CHARSET is telnet option 42, specified in RFC 2066. One side offers a list of character sets, the
-other picks one, and both then agree on how bytes map to characters.
+CHARSET is telnet option 42, from RFC 2066. One side offers a list of character sets, the other
+picks one, and both then agree how bytes map to characters.
 
-In practice the negotiation settles on **UTF-8** or is not held at all. The MUSH family negotiates it
-noticeably more than the MUD family — TinyMUX, RhostMUSH and PennMUSH all do — which reflects a
-population that writes prose with names in it.
+In practice the two sides settle on **UTF-8** or never negotiate at all. The MUSH family negotiates
+it more often than the MUD family. TinyMUX, RhostMUSH and PennMUSH all do, which suits players who
+write a lot of prose containing names.
 
 ## What happens without it
 
-A client has to guess, and the usual guess is either ASCII or Latin-1. Guess ASCII and every byte
-above 0x7F becomes a question mark; guess Latin-1 on a UTF-8 server and every accented character
-becomes two pieces of punctuation. Both failures look like the game's fault and are not.
+The client has to guess, usually ASCII or Latin-1. If it guesses ASCII, every byte above 0x7F
+becomes a question mark. If it guesses Latin-1 on a UTF-8 server, every accented character turns
+into two symbols. Both look like the game's fault and are not.
 
-For a crawler this bites in a specific place. Our own telnet library defaults its current encoding to
-ASCII, and that default is not inert — it is what every byte is decoded with, for every server that
-never negotiates CHARSET, which is most of them. We seed it deliberately for that reason.
+This matters for a crawler too. Most servers never negotiate CHARSET, so a crawler that decodes with
+whatever the negotiation left behind is guessing for most of the catalogue. We keep the raw bytes and
+decide once per session. If everything the server sent is well-formed UTF-8, we read it as UTF-8;
+text in an older encoding almost never passes that test by accident. Otherwise we read it as
+Latin-1, which keeps every byte and guesses nothing, and an operator can set the right encoding for
+a game whose screen is in Big5 or a Cyrillic code page. We do not choose between older encodings on
+a game's behalf.
 
-## The one place CHARSET does not reach
+## MSSP can be in a different encoding
 
-MSSP field names and values are decoded as ASCII regardless of what CHARSET settled on, because a
-subnegotiation is a command rather than text and the specification scopes CHARSET to text. That is
-arguably conformant and it is lossy: a game whose MSSP `NAME` is `Café Noir` reports `Caf? Noir`, and
-the original bytes are gone before anything we control sees them.
+An MSSP report travels in a subnegotiation, not in the text, and it is often written years later
+than the world it describes, in a different editor. We have measured more than one Taiwanese LPMud
+with a Big5 connect screen and a UTF-8 report. So we judge the report by its own bytes. A report
+that is well-formed UTF-8 and contains anything outside ASCII is read as UTF-8 whatever the screen
+turned out to be. A report that proves nothing either way is read the same way as the screen.
 
-If you see a mangled character in a declared field on this site and not in the game's own output,
-that is why, and it is not recoverable from our side.
+If you see a garbled character in a declared field on this site but not in the game's own output,
+the report and the screen disagree in a way the bytes alone cannot settle. We can fix that by
+setting the report's encoding for that game.

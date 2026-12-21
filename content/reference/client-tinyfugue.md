@@ -2,7 +2,7 @@
 kind: client
 slug: tinyfugue
 title: TinyFugue
-summary: The classic UNIX terminal client. Upstream has not released since 2007; a maintained fork carries it forward.
+summary: The classic UNIX terminal client. The original has had no release since 2007; a maintained fork continues it.
 home: https://tinyfugue.sourceforge.net/
 platform: Linux
 platform: macOS
@@ -21,25 +21,24 @@ see-also: clients/tintin
 see-also: clients/blightmud
 ---
 
-TinyFugue — "tf" — is the terminal client a large part of the MUSH world used for two decades, with
-separate panes for input and output, a macro language of its own, and a set of habits that have
-outlived several of its competitors.
+TinyFugue, or "tf", is the terminal client much of the MUSH world used for twenty years. It has
+separate input and output areas, its own macro language, and conventions that have outlasted
+several competing clients.
 
-**Upstream is dormant**: the last release is 5.0 beta 8, from January 2007. It still builds and it
-still works.
+**The original project is inactive.** Its last release is 5.0 beta 8, from January 2007. It still
+builds and still works.
 
-A maintained fork, *TinyFugue Rebirth*, is actively released and adds GMCP, ATCP, wide-character
-support through ICU, and Python and Lua scripting alongside the native macro language. The table
-above describes **upstream**, because that is what "TinyFugue" resolves to; if you are installing
-today, the fork is worth looking at first.
+A maintained fork, *TinyFugue Rebirth*, has regular releases and adds GMCP, ATCP, wide-character
+support through ICU, and Python and Lua scripting alongside the original macro language. The table
+describes the **original**, because that is what "TinyFugue" refers to. If you are installing it
+today, look at the fork first.
 
-## The trap in this client's documentation
+## A misleading name in the documentation
 
-Upstream has a documentation topic called **"non-visual mode"**. It is not about assistive
-technology — it concerns keeping input confined to the bottom line — and it mentions no screen
-reader, no speech and no blind users anywhere. A capability table assembled by keyword search would
-turn that filename into a yes. This one says unknown, because that is what the documentation
-supports.
+The original documentation has a topic called **"non-visual mode"**. It has nothing to do with
+assistive technology; it is about keeping input on the bottom line of the screen, and it mentions no
+screen reader, speech or blind users. A table built from keyword searches would turn that name into
+a yes. This one says unknown, because the documentation supports nothing more.
 
-UTF-8 is the same shape of answer: the documented encoding support is for 8-bit ISO 8859 character
-sets, and we found no upstream statement about UTF-8 either way.
+UTF-8 is similar. The documented encoding support covers the 8-bit ISO 8859 character sets, and we
+found no statement in the original documentation about UTF-8 either way.

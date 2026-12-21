@@ -2,24 +2,22 @@
 kind: codebase
 slug: cobramush
 title: CobraMUSH
-summary: A PennMUSH fork with its own division and power model. Small deployment, still answering.
+summary: A PennMUSH fork with its own division and power model. Few games run it, and they still answer.
 codebase: CobraMUSH
 home: https://cobramush.org/
 see-also: codebases/pennmush
 see-also: codebases/rhostmush
 ---
 
-CobraMUSH forked from PennMUSH and added a *division* model — a hierarchy of administrative
-authority with delegable powers, in place of the flat wizard/royalty distinction its parent uses.
-Games that want to hand out slices of staff authority without handing out everything are its
-constituency.
+CobraMUSH forked from PennMUSH and added a *division* model: a hierarchy of staff authority with
+powers that can be delegated, instead of the simple wizard and royalty levels PennMUSH uses. It
+suits games that want to give out parts of staff authority without giving out all of it.
 
-Softcode written for PennMUSH mostly runs, and the differences concentrate in exactly the area the
-fork was about.
+Most PennMUSH softcode runs on it. The differences are mostly in the permissions system the fork
+was made to change.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-No MSSP, a working pre-login `WHO`, and no telnet options negotiated at all on the game we
-measured. That last part is not a criticism: a server that negotiates nothing is a server that
-cannot get negotiation wrong, and plain text over a plain socket is the thing every client in this
-hobby handles.
+No MSSP, a working pre-login `WHO`, and no telnet options negotiated on the game we probed. Every
+client in the hobby can handle plain text over a plain socket, so negotiating nothing causes no
+problems.

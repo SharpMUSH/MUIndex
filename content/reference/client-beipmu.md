@@ -2,7 +2,7 @@
 kind: client
 slug: beipmu
 title: BeipMU
-summary: A Windows client aimed at the MUSH side of the hobby, with screen-reader support in the output window and Pueblo rather than MXP.
+summary: A Windows client aimed at MUSH players, with screen-reader support in the output window and Pueblo rather than MXP.
 home: https://beipdev.github.io/BeipMU/
 platform: Windows
 capability: screen reader | yes | https://github.com/BeipDev/BeipMU/blob/master/Assets/Changes.txt
@@ -20,27 +20,25 @@ see-also: clients/potato
 see-also: collaborative-roleplay
 ---
 
-BeipMU is a MIT-licensed Windows client, actively released, and one of the few built with MUSH-style
-play in mind rather than combat MUDs — multiple input windows, spawn windows, and a text engine that
-expects long paragraphs. Scripting is JavaScript by default, with other ActiveScript engines
-available.
+BeipMU is an MIT-licensed Windows client with regular releases, and one of the few designed for
+MUSH-style play rather than combat MUDs. It has multiple input windows and spawn windows, and its
+text display expects long paragraphs. Scripting is JavaScript by default, and other ActiveScript
+engines also work.
 
 ## Accessibility
 
-The output window implements Windows' `IAccessible` interface, added deliberately as a step toward
-usability for visually impaired players, and there is a **Speak** trigger action for text-to-speech.
-No particular screen reader is named anywhere, and there is no accessibility chapter in the
-documentation.
+The output window implements Windows' `IAccessible` interface, which was added to make the client
+usable for visually impaired players, and a **Speak** trigger action provides text-to-speech. The
+documentation names no particular screen reader and has no accessibility chapter.
 
-One caution if you go looking: a page in the project's own documentation still says BeipMU cannot
-use speech synthesis. That page is out of date — the changelog and the maintainer's own issue
-comments both post-date it.
+One page of the project's documentation still says BeipMU cannot use speech synthesis. That page is
+out of date: the changelog and the maintainer's issue comments are both more recent.
 
-## Two easy mistakes about this client
+## Two common mistakes about this client
 
-**BeipMU implements MCMP, not MSP.** They are different protocols with similar names and similar
-purposes, and reading one as the other would put a claim in this table that nobody made. The MSP row
-therefore says unknown.
+**BeipMU implements MCMP, not MSP.** The two protocols have similar names and purposes but are not
+the same, so the MSP row says unknown.
 
-**It supports Pueblo, not MXP.** Pueblo is the older HTML-in-a-MUD scheme and MXP is the later one;
-BeipMU documents basic Pueblo styles and clickable links. MXP was not established either way.
+**It supports Pueblo, not MXP.** Pueblo is the older scheme for HTML in a MUD and MXP is the later
+one. BeipMU documents basic Pueblo styles and clickable links. We could not establish MXP support
+either way.

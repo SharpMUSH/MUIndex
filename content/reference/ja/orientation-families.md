@@ -40,8 +40,8 @@ TinyMUDの系統から出た*Multi-User Shared Hallucination*です。この語�
 がちです — スタッフが回すプロット、書かれたシーン、申請の手続き — 遊んでいる人が、そのまま作っている
 人でもあるからです。
 
-PennMUSH、TinyMUSH、TinyMUX、RhostMUSH、CobraMUSH、AresMUSHはいずれもこの系統に属していますが、そう
-名乗るものは1つもありません。MSSPには公開できる`MUSH`という値がなく、PennMUSH以外はそもそもMSSPを
+PennMUSH、TinyMUSH、TinyMUX、RhostMUSH、CobraMUSH、AresMUSH、SharpMUSHはいずれもこの系統に属していますが、そう
+名乗るものは1つもありません。MSSPには公開できる`MUSH`という値がなく、PennMUSHとSharpMUSH以外はそもそもMSSPを
 まったく公開しないからです。したがって、これらをまとめるのは当サイトが読み取ったことではなく、当サイト
 が行っていることです。[MUSHのゲーム](/games?lineage=MUSH)が、現れる場所すべてで*導出*と記されているのは
 そのためです。

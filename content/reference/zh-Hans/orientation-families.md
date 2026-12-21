@@ -37,9 +37,9 @@ see-also: codebases/evennia
 正是这一个设计决定造就了那套文化。MUSH 往往自动化系统很稀薄，而人力系统很密集——
 管理组主持的剧情、写出来的场景、申请流程——因为玩的人同时也是造的人。
 
-PennMUSH、TinyMUSH、TinyMUX、RhostMUSH、CobraMUSH 和 AresMUSH 都属于这一脉，
+PennMUSH、TinyMUSH、TinyMUX、RhostMUSH、CobraMUSH、AresMUSH 和 SharpMUSH 都属于这一脉，
 而它们没有一个这么说：MSSP 里没有 `MUSH` 这个取值可供公布，
-而除 PennMUSH 之外的全都根本不发布 MSSP。所以把它们归到一起是我们做的事，
+而除 PennMUSH 和 SharpMUSH 之外的全都根本不发布 MSSP。所以把它们归到一起是我们做的事，
 而不是我们读到的事，这就是[MUSH 的游戏](/games?lineage=MUSH)无论出现在哪里都标着*推算*的原因。
 
 ## MUCK

@@ -2,7 +2,7 @@
 kind: client
 slug: mushclient
 title: MUSHclient
-summary: The long-established Windows client. Five scripting languages, a plugin architecture that most of its protocol support lives in, and a release history that has slowed.
+summary: The long-established Windows client. Five scripting languages, plugins that carry most of its protocol support, and releases that have slowed.
 home: https://www.mushclient.com/
 platform: Windows
 platform: Linux (Wine)
@@ -21,32 +21,29 @@ see-also: clients/potato
 see-also: protocols/mccp
 ---
 
-MUSHclient is Nick Gammon's Windows client, MIT-licensed, and for a long stretch the default answer
-for anyone on Windows. It scripts in Lua, VBScript, JScript, PerlScript and Python, and much of what
-it does is carried by plugins rather than by the core — which is a genuine architectural choice and
-also the reason several rows above are harder to answer than they look.
+MUSHclient is Nick Gammon's MIT-licensed Windows client, and for many years it was the usual choice
+on Windows. It can be scripted in Lua, VBScript, JScript, PerlScript and Python, and plugins rather
+than the core provide much of what it does. That design is also why several rows in its table are
+hard to answer.
 
-The last tagged release is **5.06, from March 2019**. The repository is still being committed to,
-and there are release notes for a 5.07 that has not shipped.
+The last tagged release is **5.06, from March 2019**. Commits still go into the repository, and
+release notes exist for a 5.07 that has not been released.
 
 ## Why so many rows say unknown
 
-Every one of them is a case where the honest answer is "we could not establish it", and the reasons
-differ:
+In each case we could not establish an answer, for different reasons:
 
-- **GMCP** — the project's own page on it presents an *example* plugin you could write, not a
-  feature the client has. That is different from shipping support, so the cell is unknown rather
-  than yes.
-- **TLS** — the documented method is an external `stunnel` process. A commit adding OpenSSL-backed
-  TLS landed on the master branch in 2026 and is not in any release, so there is nothing a user can
-  install today that we can point at.
-- **UTF-8** — CHARSET negotiation appears in the unreleased 5.07 notes and nowhere we could find in
-  a shipped version's documentation.
-- **MSDP** — nothing either way.
-- **Screen reader** — a text-to-speech plugin using Windows SAPI ships with the client, and that is
-  not the same thing as screen-reader support. There is no accessibility section in the manual, and
-  the author has described in his own forum why the output window is hard for a reader to work
-  with: it has no concept of a current line. We could not establish an answer, so the table does not
-  give one.
+- **GMCP**: the project's page on GMCP shows an *example* plugin you could write, not a feature the
+  client has, so the cell says unknown rather than yes.
+- **TLS**: the documented method is to run a separate `stunnel` process. A commit adding TLS through
+  OpenSSL landed on the master branch in 2026 but is not in any release, so there is nothing a user
+  can install today that we can point to.
+- **UTF-8**: CHARSET negotiation appears in the unreleased 5.07 notes, and in no documentation for a
+  released version that we could find.
+- **MSDP**: no information either way.
+- **Screen reader**: the client ships a text-to-speech plugin that uses Windows SAPI, which is not
+  screen-reader support. The manual has no accessibility section, and the author has explained on
+  his forum why the output window is hard for a screen reader to use: it has no concept of a current
+  line. We could not establish an answer, so the table gives none.
 
-None of these is a *no*. Several may well be yes and we could not show it.
+None of these is a *no*, and several may well be a yes that we could not confirm.

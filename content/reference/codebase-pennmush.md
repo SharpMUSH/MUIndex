@@ -2,47 +2,47 @@
 kind: codebase
 slug: pennmush
 title: PennMUSH
-summary: The most widely deployed MUSH server. Softcode, a long release history, and one of only two codebases in our survey that answer both MSSP and a pre-login WHO.
+summary: The most widely deployed MUSH server. Softcode, a long release history, and one of two codebases in our July 2026 survey that answered both MSSP and a pre-login WHO.
 codebase: PennMUSH
 home: https://www.pennmush.org/
 see-also: codebases/tinymux
 see-also: codebases/rhostmush
 see-also: codebases/cobramush
+see-also: codebases/sharpmush
 see-also: mush-mud-muck-moo
 see-also: protocols/mssp
 ---
 
-PennMUSH descends from TinyMUSH by way of a 1991 fork, and it is the server most long-running
-roleplay MUSHes run. Its defining feature is **softcode**: a functional expression language, edited
-from inside the game by anyone with the right bit set, in which a large fraction of any given
-MUSH's behaviour is written. A PennMUSH game is not so much configured as programmed by its
-players.
+PennMUSH comes from a 1991 fork of TinyMUSH, and most long-running roleplay MUSHes run it. Its main
+feature is **softcode**, a functional language edited from inside the game by anyone with the right
+permission. Much of any MUSH's behaviour is written in it, so a PennMUSH game is programmed by its
+players as much as it is configured.
 
-Versions read as `1.8.8p0` — a major, a minor and a patchlevel — and the patchlevel moves often.
-Games frequently run a version several patchlevels behind, which is unremarkable.
+Versions look like `1.8.8p0`: a major version, a minor version and a patchlevel. The patchlevel
+changes often, and many games run a version a few patchlevels behind.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-PennMUSH is one of only two codebases in our own 38-server survey that answered *both* routes we
-probe. It offers MSSP when asked, and it answers a `WHO` typed at the login screen, and on the game
-we measured the two agreed — which is rarer than it sounds, and made PennMUSH the control we tested
-other servers against.
+Of the 38 codebases in that survey, PennMUSH was one of two that answered *both* ways we ask for a
+player count. It offers MSSP when asked, and it answers a `WHO` typed at the login screen. On the
+game we probed the two numbers agreed, so we used PennMUSH as the control when testing other
+servers.
 
-The pre-login `WHO` matters beyond convenience: it is how the MUSH family publishes a player count
-at all, since most of the rest of the family offers no MSSP whatsoever. See
-[MSSP](/reference/protocols/mssp) for why that split is the reason this site probes four layers
-rather than one.
+The pre-login `WHO` matters because it is how the MUSH family publishes a player count at all; most
+of the family offers no MSSP. The [MSSP](/reference/protocols/mssp) page explains why that split is
+the reason this site checks four layers rather than one.
 
-CHARSET negotiation is normal on modern PennMUSH, which is why accented names survive the trip.
+Modern PennMUSH negotiates CHARSET, so accented names arrive intact.
 
 ## Related servers
 
-PennMUSH, **TinyMUX**, **RhostMUSH** and **CobraMUSH** are four servers with a common ancestor and
-a shared vocabulary — a builder who knows one can read another's softcode with effort. They are not
-compatible: a database does not move between them without a conversion, and function libraries
+PennMUSH, **TinyMUX**, **RhostMUSH** and **CobraMUSH** share an ancestor and most of their
+vocabulary, so a builder who knows one can read the others' softcode with some effort. They are not
+compatible, though. Moving a database between them needs a conversion, and their function libraries
 differ in ways that matter.
 
 ## SharpMUSH
 
-A .NET reimplementation aiming at PennMUSH compatibility is in development, by the same author as
-this site. Nothing on this page is measured from it, and it has no games in the catalogue.
+A .NET server that runs PennMUSH softcode, written by the same person who runs this site. It is not
+a fork, and nothing on this page was measured from it. It has [its own
+page](/reference/codebases/sharpmush).

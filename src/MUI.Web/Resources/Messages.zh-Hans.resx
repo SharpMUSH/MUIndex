@@ -2462,7 +2462,7 @@
     <value>参考</value>
   </data>
   <data name="reference.lede" xml:space="preserve">
-    <value>代码库是什么，客户端做什么，协议又意味着什么。由人手写，与爬虫一同存放在代码仓库里——这不是维基，本页上也没有任何可编辑的东西。这里的每一个{number}都是另一回事：它取自目录，每次加载页面时都重新算出。</value>
+    <value>代码库是什么，客户端做什么，协议又意味着什么。这些页面由我们手写，和爬虫一起存放在代码仓库里，所以这不是维基，这里也没有可以编辑的东西。文字是我们写的，但这些页面上的每一个{number}都取自目录，每次加载页面时都会重新计算。</value>
   </data>
   <data name="reference.lede.number" xml:space="preserve">
     <value>数字</value>

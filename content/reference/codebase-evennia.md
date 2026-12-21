@@ -2,7 +2,7 @@
 kind: codebase
 slug: evennia
 title: Evennia
-summary: A Python framework rather than a finished game. Two Evennia games can have nothing in common but the plumbing.
+summary: A Python framework rather than a finished game. Two Evennia games may share nothing but the underlying code.
 codebase: Evennia
 home: https://www.evennia.com/
 see-also: codebases/aresmush
@@ -10,24 +10,21 @@ see-also: collaborative-roleplay
 see-also: protocols/gmcp
 ---
 
-Evennia is a **MU\* framework**, not a game — which is the first thing to know about it and the
-thing that makes comparing Evennia games to each other unhelpful. It is a Python library built on
-Django and Twisted that gives you accounts, objects, rooms, commands, a persistence layer and the
-network stack, and then expects you to write the game.
+Evennia is a **MU\* framework**, not a game, so comparing one Evennia game with another tells you
+little. It is a Python library built on Django and Twisted. It provides accounts, objects, rooms,
+commands, storage and networking, and leaves the game itself to you.
 
-The consequence is that "runs Evennia" tells you far less about a game than "runs PennMUSH" does.
-There are combat MUDs on Evennia and there are roleplay games on Evennia and they share no
-vocabulary. Two Evennia games may not have a single command in common.
+So "runs Evennia" tells you much less about a game than "runs PennMUSH" does. There are combat MUDs
+and roleplay games on Evennia, and two Evennia games may not have a single command in common.
 
-For a developer who already knows Python this is the shortest path from nothing to a running world,
-and it is where a good share of new games since the mid-2010s have started.
+For a developer who already knows Python it is the quickest way to get a world running, and a good
+share of the games started since the mid-2010s use it.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-Evennia offers **MSSP**, and it publishes a player count through it. On the game we measured it also
-negotiated **MCCP2** — compression — which is characteristic of a stack that took its telnet
-seriously.
+Evennia offers **MSSP** and publishes a player count through it. The game we probed also
+negotiated **MCCP2** compression.
 
-Because Evennia is a framework, what a given game negotiates is partly the game's decision. The
-adoption figures on the protocol pages are counts of what servers actually offered us, not of what
-the framework can do, and for Evennia those two are further apart than for most.
+Because Evennia is a framework, each game decides part of what it negotiates. The protocol pages
+count what servers offered us, not what the framework can do, and for Evennia those two differ more
+than for most codebases.

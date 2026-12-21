@@ -8,6 +8,7 @@ home: https://www.pennmush.org/
 see-also: codebases/tinymux
 see-also: codebases/rhostmush
 see-also: codebases/cobramush
+see-also: codebases/sharpmush
 see-also: mush-mud-muck-moo
 see-also: protocols/mssp
 ---
@@ -40,5 +41,4 @@ PennMUSH、**TinyMUX**、**RhostMUSH** 和 **CobraMUSH** 是四个有共同祖�
 
 ## SharpMUSH
 
-有一个以 PennMUSH 兼容为目标的 .NET 重新实现正在开发中，作者与本站相同。本页没有任何内容是从它实测
-出来的，目录里也没有它的游戏。
+一台运行 PennMUSH 软代码的 .NET 服务器，作者与本站相同。它不是分叉，本页没有任何内容是从它实测出来的；它有[自己的页面](/reference/codebases/sharpmush)。

@@ -8,6 +8,7 @@ home: https://www.pennmush.org/
 see-also: codebases/tinymux
 see-also: codebases/rhostmush
 see-also: codebases/cobramush
+see-also: codebases/sharpmush
 see-also: mush-mud-muck-moo
 see-also: protocols/mssp
 ---
@@ -43,5 +44,4 @@ PennMUSH、**TinyMUX**、**RhostMUSH**、**CobraMUSH**は、共通の祖先と�
 
 ## SharpMUSH
 
-PennMUSH互換を目指す.NETによる再実装が、当サイトと同じ作者によって開発中です。このページのどの内容も
-そこから実測されたものではなく、カタログにそのゲームはありません。
+PennMUSHのソフトコードを実行する.NETのサーバーで、当サイトと同じ作者によるものです。フォークではなく、このページのどの内容もそこから実測されたものではありません。[専用のページ](/reference/codebases/sharpmush)があります。

@@ -2,31 +2,31 @@
 kind: codebase
 slug: fluffos
 title: FluffOS
-summary: The maintained MudOS successor, and the driver most surviving LPMud games run on. The game is written in LPC, not in C.
+summary: The maintained successor to MudOS, and the driver most remaining LPMud games run on. The game itself is written in LPC.
 codebase: FluffOS
 home: https://www.fluffos.info/
 see-also: codebases/dikumud
 see-also: mush-mud-muck-moo
 ---
 
-The LPMud tradition splits the world differently from Diku. There is a **driver** — a C program that
-runs an object-oriented interpreter — and a **mudlib**, which is the entire game, written in **LPC**
-and loaded by the driver. Rooms, combat, commands and the login sequence are all mudlib objects; the
-driver knows about none of them.
+LPMuds are split into two parts. The **driver** is a C program that runs an object-oriented
+interpreter. The **mudlib** is the whole game, written in **LPC** and loaded by the driver. Rooms,
+combat, commands and the login sequence are all mudlib objects, and the driver knows nothing about
+any of them.
 
-That makes an LPMud closer in spirit to a MUSH than its combat systems suggest: the game is written
-in a language that lives inside the game, and two LPMuds sharing a driver may share nothing else.
+In that respect an LPMud is closer to a MUSH than its combat suggests. The game is written in a
+language that runs inside it, and two LPMuds on the same driver may have nothing else in common.
 
-**MudOS** was the dominant driver for years; **FluffOS** is its maintained continuation and is what
-a running LP game is most likely to be on today. Well-known mudlibs — Nightmare, Lima, Discworld's
-own — are separate projects again.
+**MudOS** was the main driver for years. **FluffOS** is its maintained successor, and a running LP
+game today most likely uses it. Well-known mudlibs, such as Nightmare, Lima and Discworld's, are
+separate projects.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-MSSP and **MCCP2** on the FluffOS game we measured. MudOS was one of only two codebases in our
-survey to answer *both* MSSP and a login-screen `WHO`, though the `WHO` it gave was a per-player
-listing rather than a count.
+MSSP and **MCCP2** on the FluffOS game we probed. MudOS was one of two codebases in that survey
+that answered *both* MSSP and a login-screen `WHO`, although its `WHO` listed players rather than
+giving a count.
 
-Because the mudlib is the game, what any particular LP game negotiates is a mudlib decision as much
-as a driver one — the adoption figures on the protocol pages count what servers actually offered us,
-which for this family is a weaker signal about the codebase than it is elsewhere.
+Because the mudlib is the game, what an LP game negotiates depends on the mudlib as much as on the
+driver. The protocol pages count what servers offered us, and for this family that says less about
+the codebase than it does for others.

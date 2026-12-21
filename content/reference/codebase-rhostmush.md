@@ -2,7 +2,7 @@
 kind: codebase
 slug: rhostmush
 title: RhostMUSH
-summary: A MUSH server known for a deep permissions model and a large built-in function set. No MSSP; answers a pre-login WHO.
+summary: A MUSH server known for detailed permissions and a large built-in function set. No MSSP; answers a pre-login WHO.
 codebase: RhostMUSH
 home: https://github.com/RhostMUSH/trunk
 see-also: codebases/pennmush
@@ -10,18 +10,16 @@ see-also: codebases/tinymux
 see-also: codebases/cobramush
 ---
 
-RhostMUSH is the fourth of the TinyMUSH-descended servers in wide use, and the one with the most
-elaborate administrative model: its permission and flag system is considerably finer-grained than
-its relatives', which is the usual reason a game chooses it.
+RhostMUSH is the fourth widely used server descended from TinyMUSH. Its permission and flag system
+is much finer-grained than its relatives', and that is usually why a game picks it.
 
-Its built-in function library is large, and softcode written for Rhost often does not port cleanly
-to PennMUSH or TinyMUX without rewriting the parts that used functions the others do not have.
+Its built-in function library is large. Softcode written for Rhost often needs rewriting before it
+runs on PennMUSH or TinyMUX, wherever it uses functions those servers lack.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 No MSSP. A pre-login `WHO` that answers with a count. CHARSET is negotiated.
 
-That combination — no MSSP, a working `WHO` — is the MUSH family's signature, and it is why this
-site probes the login screen at all. On the evidence of our own survey the MSSP and `WHO` families
-are nearly disjoint: 28 codebases publish a count through MSSP, seven through `WHO`, and only two
-through both.
+No MSSP and a working `WHO` is the usual pattern in the MUSH family, and it is why this site reads
+the login screen at all. In that survey, the codebases that publish counts through MSSP and those
+that publish them through `WHO` barely overlap: 28 used MSSP, seven used `WHO`, and two used both.

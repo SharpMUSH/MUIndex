@@ -40,8 +40,8 @@ Die ene ontwerpbeslissing bracht de cultuur voort. MUSHes hebben doorgaans weini
 systemen en veel menselijke — plots die de staf draait, geschreven scènes, aanmeldprocedures — omdat
 de mensen die spelen ook de mensen zijn die bouwen.
 
-PennMUSH, TinyMUSH, TinyMUX, RhostMUSH, CobraMUSH en AresMUSH zitten allemaal in deze lijn en geen
-van alle zegt dat: MSSP kent geen waarde `MUSH` om te publiceren, en op PennMUSH na publiceert geen
+PennMUSH, TinyMUSH, TinyMUX, RhostMUSH, CobraMUSH, AresMUSH en SharpMUSH zitten allemaal in deze lijn en geen
+van alle zegt dat: MSSP kent geen waarde `MUSH` om te publiceren, en op PennMUSH en SharpMUSH na publiceert geen
 van alle enige MSSP. Ze groeperen is dus iets wat wij doen en niet iets wat we lezen, en daarom is
 [de MUSH-spellen](/games?lineage=MUSH) overal waar het voorkomt gemarkeerd als *afgeleid*.
 

@@ -20,9 +20,10 @@ public static partial class Messages
         // translated protocol acronym is destroyed evidence, not a localized string.
         ["reference.title"] = "Reference",
         ["reference.lede"] = "What the codebases are, what the clients do, and what the protocols "
-            + "mean. Written by hand and kept in the repository beside the crawler — not a wiki, and "
-            + "there is nothing on this page to edit. Every {number} here is a different thing: it "
-            + "comes from the catalogue and is recomputed each time you load the page.",
+            + "mean. We write these pages by hand and keep them in the repository with the crawler, "
+            + "so this is not a wiki and nothing here can be edited. The prose is ours, but every "
+            + "{number} on these pages comes from the catalogue and is recalculated each time you "
+            + "load the page.",
 
         // The emphasised word is placed by the message, not markup — see Sentences.Place.
         ["reference.lede.number"] = "number",

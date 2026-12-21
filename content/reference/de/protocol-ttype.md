@@ -34,10 +34,17 @@ kann — wir können einen Server nicht fragen, was er anders machen würde.
 
 ## Was ein Crawler hier schuldet
 
-Ein Crawler weist sich über TTYPE aus, und das soll er auch. Unserer tut es, mit einer URL zur
-Information, damit ein Administrator beim Lesen seiner Logs herausfinden kann, wer sich mit seinem
-Spiel verbunden hat und wie er uns bitten kann aufzuhören. Ein Crawler, der `ANSI` antwortet und
-sonst nichts, ist von Haus aus anonym, und dafür gibt es keinen guten Grund.
+Ein Crawler weist sich über TTYPE aus, und das soll er auch. Unserer antwortet `MUINDEX-CRAWLER`,
+dann `MUINDEX`, dann `MTTS 9`, und nennt MNES denselben Namen, damit ein Administrator beim Lesen
+seiner Logs herausfinden kann, wer sich mit seinem Spiel verbunden hat, und auf der Seite [über
+uns](/about), wie er uns bitten kann aufzuhören. Ein Crawler, der `ANSI` antwortet und sonst nichts,
+ist von Haus aus anonym, und dafür gibt es keinen guten Grund.
+
+TTYPE hat einen Nachbarn, NAWS (Option 31), mit dem der Client seine Fenstergröße meldet. Wir bieten
+es jedem Spiel an, und einem, das annimmt, melden wir 100 Spalten mal 24 Zeilen, die Breite, in der
+die Website Verbindungsbildschirme zeichnet. So bricht ein Spiel, das auf das Fenster seines Clients
+umbricht, in der Breite um, in der Sie es sehen werden. Die 24 Zeilen sind eine übliche Antwort und
+keine Messung von irgendetwas.
 
 ## Was wir messen
 

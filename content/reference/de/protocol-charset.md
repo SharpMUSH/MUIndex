@@ -25,19 +25,25 @@ jedes Byte oberhalb von 0x7F zu einem Fragezeichen; rät er Latin-1 bei einem UT
 jedem Zeichen mit Akzent ein Paar Satzzeichen. Beide Fehler sehen aus wie ein Fehler des Spiels und
 sind keiner.
 
-Für einen Crawler wird das an einer bestimmten Stelle unangenehm. Unsere eigene Telnet-Bibliothek
-setzt ihre aktuelle Kodierung standardmäßig auf ASCII, und dieser Standard ist nicht folgenlos — mit
-ihm wird jedes Byte dekodiert, bei jedem Server, der CHARSET nie aushandelt, und das sind die
-meisten. Aus diesem Grund geben wir ihn bewusst selbst vor.
+Für einen Crawler wird das an einer bestimmten Stelle unangenehm: Die meisten Server handeln CHARSET
+nie aus, also rät ein Crawler, der mit dem dekodiert, was die Aushandlung übrig gelassen hat, für
+den größten Teil des Katalogs. Wir behalten stattdessen die Bytes und entscheiden einmal pro
+Sitzung. Ist alles, was der Server gesendet hat, wohlgeformtes UTF-8, lesen wir es als UTF-8; Text
+in einer älteren Kodierung ergibt das so gut wie nie zufällig. Andernfalls lesen wir es als Latin-1,
+das kein Byte verliert und nichts errät, und ein Betreiber kann die richtige Kodierung für ein Spiel
+angeben, dessen Bildschirm in Big5 oder einer kyrillischen Codepage ist. Zwischen Altkodierungen
+wählen wir nicht im Namen eines Spiels.
 
-## Die eine Stelle, die CHARSET nicht erreicht
+## MSSP kann eine andere Kodierung haben
 
-MSSP-Feldnamen und -Werte werden als ASCII dekodiert, gleich worauf sich CHARSET geeinigt hat, denn
-eine Subnegotiation ist ein Befehl und kein Text, und die Spezifikation begrenzt CHARSET auf Text.
-Das ist vertretbar konform und es ist verlustbehaftet: Ein Spiel, dessen MSSP-`NAME` `Café Noir`
-lautet, meldet `Caf? Noir`, und die ursprünglichen Bytes sind weg, bevor irgendetwas unter unserer
-Kontrolle sie zu sehen bekommt.
+Ein MSSP-Bericht reist in einer Subnegotiation und nicht im Text, und er ist oft in einem anderen
+Editor geschrieben, Jahre später, als die Welt, die er beschreibt. Ein taiwanesisches LPMud mit
+einem Verbindungsbildschirm in Big5 und einem Bericht in UTF-8 ist eine Form, die wir mehr als
+einmal gemessen haben. Deshalb wird der Bericht nach seinen eigenen Bytes beurteilt: Ein Bericht,
+der wohlgeformtes UTF-8 ist und etwas jenseits von ASCII enthält, wird als UTF-8 gelesen, was auch
+immer der Bildschirm war, und einer, der nichts beweist, wird so gelesen wie der Bildschirm.
 
 Wenn Sie auf dieser Website in einem angegebenen Feld ein verstümmeltes Zeichen sehen und in der
-Ausgabe des Spiels selbst nicht, dann ist das der Grund, und von unserer Seite lässt es sich nicht
-wiederherstellen.
+Ausgabe des Spiels selbst nicht, dann widersprechen sich Bericht und Bildschirm auf eine Weise, die
+die Bytes allein nicht klären. Das lässt sich auf unserer Seite beheben, indem für dieses Spiel die
+Kodierung des Berichts angegeben wird.

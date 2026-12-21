@@ -21,13 +21,25 @@ unterstützt.
 ## Warum die Spielseiten das besonders kennzeichnen
 
 TLS ist die eine Fähigkeit auf dieser Website, die dadurch feststeht, dass wir es *getan* haben: Ein
-Endpunkt ist als TLS gekennzeichnet, weil wir gegen ihn einen TLS-Handshake abgeschlossen haben. Da
-wird nichts gefragt, und es gibt kein Feld, in dem sich etwas angeben ließe — das macht es zur
-saubersten Messung im Katalog.
+Endpunkt ist als TLS gekennzeichnet, weil wir gegen ihn einen TLS-Handshake abgeschlossen haben. Ein
+Port, den ein Spiel in seinem MSSP-Feld `SSL` nennt, wird bis dahin als angegeben gezeigt; deshalb
+kann eine Spielseite sagen, dass ein Spiel TLS angibt, während wir keines gemessen haben.
+
+Einen solchen Port zu finden ist schwerer, als es klingt. Ein TLS-Listener sendet nichts, bis der
+Client zuerst spricht, und sieht für eine einfache Telnet-Verbindung genauso aus wie ein Spiel, das
+die Verbindung angenommen und nichts gesagt hat. Bleibt eine Adresse still, versuchen wir es einmal
+mit einem TLS-Handshake und merken uns, auf welchem Weg sie geantwortet hat, sodass die Adresse die
+zusätzliche Verbindung nur einmal kostet. Derselbe Versuch läuft auch andersherum, für ein Spiel,
+das seinen TLS-Port wieder auf einfaches Telnet umgestellt hat.
+
+Wir akzeptieren jedes Zertifikat, auch selbstsignierte und abgelaufene. Ein abgeschlossener
+Handshake bedeutet, dass die Verbindung verschlüsselt war, nicht dass jemand geprüft hat, wer am
+anderen Ende ist.
 
 Das ist auch der Grund, warum der TLS-Port eines Spiels und sein einfacher Port als getrennte
 Endpunkte geführt und nicht zusammengelegt werden. Es sind verschiedene Messungen verschiedener
-Dinge.
+Dinge. Eine `wss://`-WebSocket-Adresse ist ebenfalls verschlüsselt und steht bei den Adressen des
+Spiels, zählt aber nicht zur Zahl auf dieser Seite, die TLS-Telnet-Ports zählt.
 
 ## Praktischer Rat
 

@@ -2,28 +2,27 @@
 kind: codebase
 slug: moo
 title: MOO
-summary: Object-oriented, edited entirely from inside, and as much a research and teaching platform as a game engine.
+summary: Object-oriented, built entirely from inside the game, and used as much for research and teaching as for play.
 codebase: MOO
 home: https://www.ipomoea.org/moo/
 see-also: mush-mud-muck-moo
 see-also: codebases/muck
 ---
 
-MOO — *MUD, Object-Oriented* — takes the "the world edits itself" idea further than anything else
-in the hobby. LambdaMOO, the original server, ships a small C core and a database; essentially
-everything a user experiences is written **in the MOO language, inside the running database, by the
-people using it**. There is no source file for a room.
+In a MOO (*MUD, Object-Oriented*), the world is built from inside the world more completely than
+anywhere else in the hobby. LambdaMOO, the original server, is a small C core and a database.
+Nearly everything a user sees is written **in the MOO language, inside the running database, by the
+people using it**. A room has no source file.
 
-That property gave MOOs a life outside games. Through the nineties they were used for teaching,
-conferencing and research — Diversity University, BioMOO, Jay's House — and the technical
-literature about MOO is disproportionately academic for a codebase in this space.
+Because of that, MOOs were used well beyond games. In the nineties they hosted teaching,
+conferences and research, at places such as Diversity University, BioMOO and Jay's House, and much
+of what has been written about MOO is academic.
 
-Deployment today is small but genuinely non-zero, and the servers that remain have often been
-running continuously for decades.
+Few MOOs run today, but some do, and many of those have been running without a break for decades.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-No MSSP, and no `WHO` we could parse on the game we measured. What it did have was a sentence in
-its connect screen reading *"one of three players are active"* — which is where the spelled-out
-number reader in this crawler comes from. A digits-only parser sees no count there at all, and
-would have reported that game as unknown for ever.
+No MSSP, and no `WHO` we could parse on the game we probed. Its connect screen did contain the
+sentence *"one of three players are active"*, and that is why this crawler can read numbers written
+as words. A parser that only reads digits finds no count there and would report that game as
+unknown indefinitely.

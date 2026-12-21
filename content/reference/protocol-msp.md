@@ -2,37 +2,36 @@
 kind: protocol
 slug: msp
 title: MSP
-summary: The MUD Sound Protocol — the server names a sound file and the client plays it. Old, simple, and easy to confuse with two other things.
+summary: The MUD Sound Protocol. The server names a sound file and the client plays it. Old, simple, and often confused with two other things.
 protocol: MSP
 home: https://www.zuggsoft.com/zmud/msp.htm
 see-also: protocols/mxp
 see-also: clients/vipmud
 ---
 
-MSP lets a server ask a client to play a sound: a bracketed directive naming a file, a volume, a
-repeat count and a URL to fetch it from if the client does not have it. It negotiates on telnet
-option 90, and it can also be sent in-band in the text stream by servers that never negotiate
-anything.
+MSP lets a server ask a client to play a sound. The server sends a bracketed directive giving a
+file name, a volume, a repeat count, and a URL to download the file from if the client lacks it. MSP
+negotiates on telnet option 90, and some servers send it in the text stream without negotiating at
+all.
 
-It is genuinely old and genuinely still used — ambient sound in a text game is a bigger effect than
-it sounds like, and for players using a client's audio cues rather than its display it is more than
-decoration.
+It is old and still in use. Ambient sound adds a lot to a text game, and for players who rely on
+audio cues rather than the display it carries real information.
 
-## Three things it is not
+## Three things that are not MSP
 
-The client tables in this section had to be careful here, and it is worth writing down why:
+The client tables in this section had to keep these apart:
 
-- **MCMP** — the Mud Client Media Protocol — is a different protocol doing a similar job. At least
-  one client implements MCMP and not MSP, and reading one as the other would put a claim in a table
+- **MCMP** (the Mud Client Media Protocol) is a different protocol for a similar job. At least one
+  client implements MCMP and not MSP, and treating one as the other would put a claim in a table
   that nobody made.
 - **A client's own "play a sound" scripting call** is not MSP. It plays a local file when a script
-  says so; MSP is a server telling a client what to play.
-- **Bundled-plugin support is worth stating as such.** One client's MSP support ships as a plugin
-  that explicitly does no telnet negotiation, which works on servers that send MSP in band and not on
-  servers that expect to negotiate it.
+  tells it to. MSP is the server telling the client what to play.
+- **Plugin support should be described as plugin support.** One client's MSP support ships as a
+  plugin that does no telnet negotiation, so it works with servers that send MSP in the text and not
+  with servers that expect to negotiate it.
 
 ## What we measure
 
-Servers offering telnet option 90. Because MSP is frequently sent in band without negotiation, this
-figure understates deployment by an amount we cannot estimate — which is a limitation of what a
-handshake can see, and not a finding about the protocol.
+Servers that offered telnet option 90. Because MSP is often sent in the text without negotiation,
+this figure understates how widely it is used, by an amount we cannot estimate. That is a limit of
+what a handshake shows.

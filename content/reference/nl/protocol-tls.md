@@ -19,12 +19,26 @@ documentatie van minstens één client uitdrukkelijk zegt dat hij niet ondersteu
 
 ## Waarom de spelpagina's dit apart markeren
 
-TLS is de enige mogelijkheid op deze site die vastgesteld wordt door het te *doen*: een adres wordt
-als TLS gemarkeerd omdat we er een TLS-handshake mee voltooid hebben. Er komt geen vragen aan te pas
-en er is geen veld om iets in op te geven, wat het de zuiverste meting in de catalogus maakt.
+TLS is de enige mogelijkheid op deze site die vaststaat doordat we het *gedaan* hebben: een eindpunt
+is als TLS gemarkeerd omdat we er een TLS-handshake mee hebben voltooid. Een poort die een spel in
+zijn MSSP-veld `SSL` noemt, wordt tot die tijd als opgegeven getoond; daarom kan een spelpagina
+zeggen dat een spel TLS opgeeft terwijl wij er geen hebben gemeten.
 
-Daarom worden de TLS-poort en de gewone poort van een spel ook als aparte adressen vermeld en niet
-samengevoegd. Het zijn verschillende metingen van verschillende dingen.
+Zo'n poort vinden is lastiger dan het klinkt. Een TLS-listener stuurt niets tot de client als eerste
+spreekt, en ziet er voor een gewone telnet-verbinding precies zo uit als een spel dat de verbinding
+aannam en niets zei. Blijft een adres stil, dan proberen we het één keer met een TLS-handshake, en
+onthouden we langs welke weg het antwoordde, zodat het adres de extra verbinding maar één keer kost.
+Dezelfde poging loopt ook andersom, voor een spel dat zijn TLS-poort weer naar gewone telnet heeft
+teruggezet.
+
+We accepteren elk certificaat, ook zelfondertekende en verlopen. Een voltooide handshake betekent
+dat de verbinding versleuteld was, niet dat iemand heeft gecontroleerd wie er aan de andere kant
+zat.
+
+Daarom worden de TLS-poort en de gewone poort van een spel ook als aparte eindpunten vermeld in
+plaats van samengevoegd. Het zijn verschillende metingen van verschillende dingen. Een
+`wss://`-WebSocket-adres is ook versleuteld en staat bij de adressen van het spel, maar telt niet
+mee in het getal op deze pagina, dat TLS-telnetpoorten telt.
 
 ## Praktisch advies
 

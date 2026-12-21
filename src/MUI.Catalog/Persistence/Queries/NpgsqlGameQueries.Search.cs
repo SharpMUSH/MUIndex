@@ -246,9 +246,8 @@ public sealed partial class NpgsqlGameQueries
     /// </summary>
     /// <remarks>
     /// An endpoint row, not a capability claim: <c>capability.ssl.declared</c> only means a server
-    /// configured a port, an endpoint of kind <c>tls</c> means a socket was opened. Nothing writes one
-    /// yet (the crawler dials plaintext), so this returns empty and the facet doesn't render — the
-    /// honest rendering of a measurement nobody has taken.
+    /// configured a port, an endpoint of kind <c>tls</c> means a TLS handshake completed. The probe
+    /// writes one when an address that said nothing in plaintext answers behind a handshake.
     /// </remarks>
     private static async Task<HashSet<Guid>> TlsEndpointsAsync(
         NpgsqlConnection connection,
