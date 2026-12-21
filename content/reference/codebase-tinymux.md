@@ -19,7 +19,7 @@ the two is translating rather than starting over. There are real differences in 
 libraries, some parsing edge cases and the `@`-command set, and they are why moving a database
 between the two is a project rather than an export.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 **No MSSP.** TinyMUX does not offer it at all. Along with AresMUSH, MUCK, RhostMUSH, CobraMUSH and
 TinyMUSH, it is invisible to a directory that relies only on MSSP. Its player count comes from a

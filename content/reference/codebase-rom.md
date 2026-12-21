@@ -17,9 +17,9 @@ codebases in the hobby.
 Like the rest of the Diku line it keeps the original credits requirement, so a game whose lineage
 is otherwise unclear will often name Diku, Merc and ROM on its login screen.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-MSSP, CHARSET and **MCCP2**, on the game we measured.
+MSSP, CHARSET and **MCCP2**, on the game we probed.
 
 ROM is where this project found its own compression bug. Our probe negotiated MCCP2, the server
 started compressing as it should, and the telnet library we use never decompressed the stream. The

@@ -16,10 +16,10 @@ is much finer-grained than its relatives', and that is usually why a game picks 
 Its built-in function library is large. Softcode written for Rhost often needs rewriting before it
 runs on PennMUSH or TinyMUX, wherever it uses functions those servers lack.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 No MSSP. A pre-login `WHO` that answers with a count. CHARSET is negotiated.
 
 No MSSP and a working `WHO` is the usual pattern in the MUSH family, and it is why this site reads
-the login screen at all. In our survey, the codebases that publish counts through MSSP and those
+the login screen at all. In that survey, the codebases that publish counts through MSSP and those
 that publish them through `WHO` barely overlap: 28 used MSSP, seven used `WHO`, and two used both.

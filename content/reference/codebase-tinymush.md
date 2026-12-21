@@ -13,7 +13,7 @@ see-also: mush-mud-muck-moo
 TinyMUSH is the server that PennMUSH, TinyMUX, RhostMUSH and CobraMUSH all descend from, and games
 still run it. Development continues slowly.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 No MSSP. A pre-login `WHO` that answers with a sentence like `0 Players logged in, 22 record, no
 maximum.`

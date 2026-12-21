@@ -20,9 +20,9 @@ and roleplay games on Evennia, and two Evennia games may not have a single comma
 For a developer who already knows Python it is the quickest way to get a world running, and a good
 share of the games started since the mid-2010s use it.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-Evennia offers **MSSP** and publishes a player count through it. The game we measured also
+Evennia offers **MSSP** and publishes a player count through it. The game we probed also
 negotiated **MCCP2** compression.
 
 Because Evennia is a framework, each game decides part of what it negotiates. The protocol pages

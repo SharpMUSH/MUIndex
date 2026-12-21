@@ -21,17 +21,18 @@ so a game can be played from a MU\* client, a browser or a Discord channel.
 
 ## What it looks like from outside
 
-Unlike most of the MUSH family, SharpMUSH answers MSSP over telnet option 70. The report gives the
-codebase and version, for example `SharpMUSH 1.2.3`, and sets `FAMILY` to `TinyMUD`. That is
-correct, but it does not say MUSH, so this site still puts SharpMUSH in the
-[MUSH](/reference/mush-mud-muck-moo) group based on the codebase name. An unedited install calls
-itself `PennMUSH Emulation by SharpMUSH` in its report and in its reply to `VERSION`. A crawler that
-took the first engine name it found would record that as PennMUSH. We record it as SharpMUSH.
+Unlike most of the MUSH family, SharpMUSH answers MSSP over telnet option 70. Its report gives
+`CODEBASE` as `SharpMUSH` followed by the version, and sets `FAMILY` to `TinyMUD`. That is correct,
+but it does not say MUSH, so this site puts SharpMUSH in the [MUSH](/reference/mush-mud-muck-moo)
+group based on the codebase name. An unedited install calls itself `PennMUSH Emulation by SharpMUSH`
+in its report and in its reply to `VERSION`. A crawler that took the first engine name it found
+would record that as PennMUSH. We record it as SharpMUSH.
 
-On the games we have measured, the handshake offers CHARSET, MCCP, MXP and Pueblo, and the text is
-UTF-8. Each game also gives a `WEBSOCKET` address in MSSP, and the server at that address chose the
-`telnet.mudstandards.org` subprotocol, so the game pages list it as standard telnet over a
-WebSocket. [How to connect](/reference/connecting) explains what that means for a client.
+SharpMUSH can also serve telnet over a WebSocket, and a game that does gives the address in MSSP's
+`WEBSOCKET` field. We check each declared address with a handshake, and the game page lists the ones
+that succeed, along with the subprotocol the server chose. [How to connect](/reference/connecting)
+explains what that means for a client. The figures at the top of this page show which protocols the
+listed SharpMUSH games offered us.
 
-New versions come out often. A game page's change feed records every `CODEBASE` change, and for one
-SharpMUSH game it shows three patch releases between 12 and 19 December 2026.
+Each game page's change feed records every `CODEBASE` change, so it also shows how often a game
+updates.

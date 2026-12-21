@@ -16,7 +16,7 @@ known-good base rather than their own fork, they usually start here.
 It keeps Circle's strengths: readable C, a documented area file format, and a builder's manual
 written for beginners. The Builder Academy itself is a running game where people learn to build.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 MSSP, answered on request. The game we probed reported zero players, and this site shows that as a
 filled cell, not an empty one: we connected, read the number, and the number was zero. A game we

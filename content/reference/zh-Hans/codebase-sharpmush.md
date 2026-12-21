@@ -16,8 +16,8 @@ SharpMUSH 的作者就是运营本站的那个人。下面凡是实测的内容�
 
 ## 从外面看是什么样
 
-和 MUSH 一脉的大多数不同，SharpMUSH 通过 telnet 选项 70 应答 MSSP。它的报告写明代码库和版本，形如 `SharpMUSH 1.2.3`，并把 `FAMILY` 自述为 `TinyMUD`，这没错，但没有说 MUSH，所以本站的 [MUSH](/reference/mush-mud-muck-moo) 归类仍然是从代码库名字推算出来的，而不是从报告里读到的。一个没改过的安装会自称 `PennMUSH Emulation by SharpMUSH`，在报告里和对 `VERSION` 的回复里都是如此，一个只取它找到的第一个引擎名的爬虫会把它读成 PennMUSH。我们把它读成 SharpMUSH。
+和 MUSH 一脉的大多数不同，SharpMUSH 通过 telnet 选项 70 应答 MSSP。它的报告把 `CODEBASE` 写成 `SharpMUSH` 后面跟着版本号，并把 `FAMILY` 设为 `TinyMUD`。这没错，但没有说 MUSH，所以本站是根据代码库的名字把 SharpMUSH 归入 [MUSH](/reference/mush-mud-muck-moo) 的。一个没改过的安装会自称 `PennMUSH Emulation by SharpMUSH`，在报告里和对 `VERSION` 的回复里都是如此。一个只取它找到的第一个引擎名的爬虫会把它记成 PennMUSH。我们把它记成 SharpMUSH。
 
-在我们实测过的游戏上，握手提供了 CHARSET、MCCP、MXP 和 Pueblo，文本是 UTF-8。每一个还在 MSSP 里自述了一个 `WEBSOCKET` 地址，那里的服务器选择了 `telnet.mudstandards.org` 子协议，所以这些地址在游戏页面上列为承载在 WebSocket 上的标准 telnet。这对客户端意味着什么，见[如何连接](/reference/connecting)。
+SharpMUSH 也能通过 WebSocket 提供 telnet，这样做的游戏会在 MSSP 的 `WEBSOCKET` 字段里给出地址。我们用一次握手检查每个自述的地址，游戏页面会列出握手成功的地址，以及服务器选择的子协议。这对客户端意味着什么，见[如何连接](/reference/connecting)。收录的 SharpMUSH 游戏向我们提供了哪些协议，见本页顶部的数字。
 
-版本号变得很快。游戏页面的变更记录会记下每一次 `CODEBASE` 的变化，在一个 SharpMUSH 游戏上，它显示 2026 年 12 月 12 日到 19 日之间有三次补丁发布。
+每个游戏页面的变更记录都会记下每一次 `CODEBASE` 的变化，所以也能看出一个游戏多久更新一次。

@@ -34,7 +34,7 @@ for anything would make that thing easy to game.
 
 ## Who answers it
 
-MSSP is mostly a **Diku and LP** feature. In our 38-codebase survey, 28 published a player count
+MSSP is mostly a **Diku and LP** feature. In our July 2026 survey of 38 codebases, 28 published a player count
 through MSSP and seven through a login-screen `WHO`, and only two did both, so the two groups barely
 overlap. AresMUSH, TinyMUX, MUCK, RhostMUSH, CobraMUSH and TinyMUSH offer no MSSP at all.
 

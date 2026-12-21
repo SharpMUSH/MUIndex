@@ -16,11 +16,11 @@ programs, a much larger stock world, and a much larger source tree.
 Games that run it tend to be large themed worlds, and several have been running without a break for
 twenty-five years.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-MSSP, answered on request, and nothing else negotiated on the game we measured.
+MSSP, answered on request, and nothing else negotiated on the game we probed.
 
-If you compare counts, note that the SMAUG servers in our survey reported through MSSP and did not
-answer a login-screen `WHO`. Their number here is the game's own MSSP `PLAYERS` value. That is the
-server's claim, and we show it because we had no way to measure the count ourselves. The game page
-says which source each figure came from.
+If you compare counts, note that the SMAUG server in that survey reported through MSSP and did not
+answer a login-screen `WHO`. For a game like that, the count shown is the game's own MSSP `PLAYERS`
+value. That is the server's claim, and we show it because we have no way to measure the count
+ourselves. Each game page says which source its figure came from.

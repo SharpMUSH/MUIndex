@@ -23,7 +23,7 @@ Diku credits on their login screen.
 Its direct descendants, **Merc**, then **ROM**, **CircleMUD**, **SMAUG**, **tbaMUD** and dozens of
 others, make up a large share of every MUD listing there has been.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 Most servers that publish MSSP are in the Diku family. MUSH servers publish a count through a
 login-screen `WHO` and usually offer no MSSP, while Diku-line servers mostly answer telnet option 70

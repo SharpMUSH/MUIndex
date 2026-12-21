@@ -16,8 +16,8 @@ suits games that want to give out parts of staff authority without giving out al
 Most PennMUSH softcode runs on it. The differences are mostly in the permissions system the fork
 was made to change.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-No MSSP, a working pre-login `WHO`, and no telnet options negotiated on the game we measured. Every
+No MSSP, a working pre-login `WHO`, and no telnet options negotiated on the game we probed. Every
 client in the hobby can handle plain text over a plain socket, so negotiating nothing causes no
 problems.

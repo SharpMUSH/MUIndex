@@ -21,9 +21,9 @@ language that runs inside it, and two LPMuds on the same driver may have nothing
 game today most likely uses it. Well-known mudlibs, such as Nightmare, Lima and Discworld's, are
 separate projects.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-MSSP and **MCCP2** on the FluffOS game we measured. MudOS was one of two codebases in our survey
+MSSP and **MCCP2** on the FluffOS game we probed. MudOS was one of two codebases in that survey
 that answered *both* MSSP and a login-screen `WHO`, although its `WHO` listed players rather than
 giving a count.
 

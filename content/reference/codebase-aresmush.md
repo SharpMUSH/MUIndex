@@ -22,10 +22,10 @@ Configuration is in YAML, and extensions are Ruby plugins. Players get no in-gam
 language. That is safer and simpler, and it gives up much of the improvised building that MUSHes
 are known for.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 No MSSP. It answers a pre-login `WHO` with a **list of players** rather than a single number, and
-our parser counts the entries. The game we measured negotiated no telnet options.
+our parser counts the entries. The game we probed negotiated no telnet options.
 
 If you are choosing between Ares and PennMUSH for a new roleplay game, the main question is whether
 you want to configure a system or write one.

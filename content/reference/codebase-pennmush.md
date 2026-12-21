@@ -2,7 +2,7 @@
 kind: codebase
 slug: pennmush
 title: PennMUSH
-summary: The most widely deployed MUSH server. Softcode, a long release history, and one of two codebases in our survey that answered both MSSP and a pre-login WHO.
+summary: The most widely deployed MUSH server. Softcode, a long release history, and one of two codebases in our July 2026 survey that answered both MSSP and a pre-login WHO.
 codebase: PennMUSH
 home: https://www.pennmush.org/
 see-also: codebases/tinymux
@@ -21,11 +21,11 @@ players as much as it is configured.
 Versions look like `1.8.8p0`: a major version, a minor version and a patchlevel. The patchlevel
 changes often, and many games run a version a few patchlevels behind.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-In our 38-server survey, PennMUSH was one of two codebases that answered *both* ways we ask for a
+Of the 38 codebases in that survey, PennMUSH was one of two that answered *both* ways we ask for a
 player count. It offers MSSP when asked, and it answers a `WHO` typed at the login screen. On the
-game we measured the two numbers agreed, so we used PennMUSH as the control when testing other
+game we probed the two numbers agreed, so we used PennMUSH as the control when testing other
 servers.
 
 The pre-login `WHO` matters because it is how the MUSH family publishes a player count at all; most

@@ -20,7 +20,7 @@ mention of Circle anywhere a player would see it.
 Circle itself is no longer developed. **tbaMUD** continues it, and a Circle game maintained today is
 usually maintained as tbaMUD.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 MSSP, answered on request. No `WHO` at the login screen, which is usual for the Diku family, so a
 directory that only reads login screens finds nothing here.

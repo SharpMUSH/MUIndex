@@ -21,8 +21,8 @@ Many of the hobby's social and fandom worlds are MUCKs. They tend to centre on h
 conversation rather than on scenes with a start and an end, which sets them apart from roleplay
 MUSHes in how people play, whatever the theme.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
 No MSSP. A pre-login `WHO` that answers with a count. No telnet options negotiated on the game we
-measured. One detail from the survey: its `WHO` reply ended with a trailing space and no newline,
+probed. One more detail: its `WHO` reply ended with a trailing space and no newline,
 which is enough to make a careless parser report nothing.

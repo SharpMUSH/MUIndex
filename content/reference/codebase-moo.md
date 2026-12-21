@@ -20,9 +20,9 @@ of what has been written about MOO is academic.
 
 Few MOOs run today, but some do, and many of those have been running without a break for decades.
 
-## What it looks like from outside
+## What our July 2026 survey found
 
-No MSSP, and no `WHO` we could parse on the game we measured. Its connect screen did contain the
+No MSSP, and no `WHO` we could parse on the game we probed. Its connect screen did contain the
 sentence *"one of three players are active"*, and that is why this crawler can read numbers written
 as words. A parser that only reads digits finds no count there and would report that game as
 unknown indefinitely.

@@ -16,8 +16,8 @@ SharpMUSHは、このサイトを運営しているのと同じ人物が書い�
 
 ## 外から見たときの姿
 
-MUSHの系統の大半とは違い、SharpMUSHはtelnetオプション70でMSSPに応じます。そのレポートはコードベースとバージョンを`SharpMUSH 1.2.3`のように名指しし、`FAMILY`を`TinyMUD`と申告します。これは正確ですがMUSHとは言っていないので、当サイトの[MUSH](/reference/mush-mud-muck-moo)という分類は、引き続きレポートから読み取るのではなく、コードベースの名前から導出しています。手を加えていないインストールは、レポートでも`VERSION`への返答でも自分を`PennMUSH Emulation by SharpMUSH`と呼びます。最初に見つけたエンジン名を採るクローラーなら、これをPennMUSHと読むでしょう。当サイトはSharpMUSHと読みます。
+MUSHの系統の大半とは違い、SharpMUSHはtelnetオプション70でMSSPに応じます。そのレポートは`CODEBASE`を`SharpMUSH`とその後に続くバージョンで示し、`FAMILY`を`TinyMUD`と申告します。これは正確ですがMUSHとは言っていないので、当サイトはコードベースの名前に基づいてSharpMUSHを[MUSH](/reference/mush-mud-muck-moo)の分類に入れています。手を加えていないインストールは、レポートでも`VERSION`への返答でも自分を`PennMUSH Emulation by SharpMUSH`と呼びます。最初に見つけたエンジン名を採るクローラーなら、これをPennMUSHと記録するでしょう。当サイトはSharpMUSHと記録します。
 
-当サイトが実測したゲームでは、ハンドシェイクでCHARSET、MCCP、MXP、Puebloが提供され、テキストはUTF-8です。どのゲームもMSSPで`WEBSOCKET`のアドレスを申告しており、そこにあるサーバーは`telnet.mudstandards.org`のサブプロトコルを選んだので、それらのアドレスはゲームのページに、WebSocketの上を通る標準のtelnetとして載っています。それがクライアントにとって何を意味するかは、[接続のしかた](/reference/connecting)を参照してください。
+SharpMUSHはWebSocketの上でtelnetを提供することもでき、そうしているゲームはMSSPの`WEBSOCKET`フィールドでそのアドレスを示します。当サイトは申告されたアドレスをそれぞれハンドシェイクで確かめ、成功したものを、サーバーが選んだサブプロトコルとともにゲームのページに載せます。それがクライアントにとって何を意味するかは、[接続のしかた](/reference/connecting)を参照してください。掲載中のSharpMUSHのゲームがどのプロトコルを提供したかは、このページの上部の数字が示しています。
 
-バージョン番号の動きは速いです。ゲームのページの変更履歴は`CODEBASE`の変更をすべて記録しており、あるSharpMUSHのゲームでは、2026年12月12日から19日までの間に3回のパッチリリースが記録されています。
+各ゲームのページの変更履歴は`CODEBASE`の変更をすべて記録しているので、ゲームがどのくらいの頻度で更新されているかもわかります。

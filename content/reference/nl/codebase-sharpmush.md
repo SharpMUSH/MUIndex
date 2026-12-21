@@ -23,18 +23,18 @@ een Discord-kanaal.
 ## Hoe het er van buiten uitziet
 
 Anders dan het grootste deel van de MUSH-familie antwoordt SharpMUSH op MSSP via telnet-optie 70.
-Zijn rapport noemt codebase en versie, als `SharpMUSH 1.2.3`, en geeft `FAMILY` op als `TinyMUD`,
-wat klopt en geen MUSH zegt; de groepering [MUSH](/reference/mush-mud-muck-moo) op deze site wordt
-dus nog steeds afgeleid uit de naam van de codebase en niet uit het rapport gelezen. Een onbewerkte
-installatie noemt zichzelf `PennMUSH Emulation by SharpMUSH`, in haar rapport en in haar antwoord op
-`VERSION`, wat een crawler die de eerste enginenaam neemt die hij vindt als PennMUSH zou lezen. Wij
-lezen het als SharpMUSH.
+Zijn rapport geeft `CODEBASE` op als `SharpMUSH` gevolgd door de versie, en zet `FAMILY` op
+`TinyMUD`. Dat klopt, maar het zegt geen MUSH, dus deze site deelt SharpMUSH op basis van de naam
+van de codebase in bij de groep [MUSH](/reference/mush-mud-muck-moo). Een onbewerkte installatie
+noemt zichzelf `PennMUSH Emulation by SharpMUSH`, in haar rapport en in haar antwoord op `VERSION`.
+Een crawler die de eerste enginenaam neemt die hij vindt, zou dat als PennMUSH vastleggen. Wij
+leggen het vast als SharpMUSH.
 
-Bij de spellen die we gemeten hebben, biedt de handshake CHARSET, MCCP, MXP en Pueblo aan, en is de
-tekst UTF-8. Elk geeft in MSSP ook een `WEBSOCKET`-adres op, en de server daar koos het subprotocol
-`telnet.mudstandards.org`, dus die adressen staan op de spelpagina's als standaard-telnet over een
-WebSocket. Zie [hoe je verbinding maakt](/reference/connecting) voor wat dat voor een client
-betekent.
+SharpMUSH kan telnet ook over een WebSocket aanbieden, en een spel dat dat doet, geeft het adres op
+in het MSSP-veld `WEBSOCKET`. We controleren elk opgegeven adres met een handshake, en de spelpagina
+vermeldt de adressen waar dat lukt, samen met het subprotocol dat de server koos. Zie [hoe je
+verbinding maakt](/reference/connecting) voor wat dat voor een client betekent. De cijfers bovenaan
+deze pagina tonen welke protocollen de vermelde SharpMUSH-spellen ons aanboden.
 
-Versienummers bewegen snel. De wijzigingsfeed van een spelpagina legt elke wijziging van `CODEBASE`
-vast, en bij één SharpMUSH-spel toont hij drie patchreleases tussen 12 en 19 december 2026.
+De wijzigingsfeed van elke spelpagina legt elke wijziging van `CODEBASE` vast en laat dus ook zien
+hoe vaak een spel bijgewerkt wordt.
