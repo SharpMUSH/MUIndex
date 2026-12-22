@@ -258,7 +258,10 @@ services:
       # `web` itself served /health in 1.5 ms. A soft limit below the working set does not bound
       # memory; it converts memory pressure into CPU starvation. ~83% of the limit leaves the
       # collector room to act before the cgroup kills the process, which is what it is for.
-      GOMEMLIMIT: 640MiB
+      # 2026-12-22 repeated the picture at 640MiB/768m: ~3,000 sockets held, 767.8/768 MiB, 86% CPU,
+      # every upstream request timing out at 123s while `web` answered /health in 1 ms. The pair
+      # moved up together, keeping the ratio.
+      GOMEMLIMIT: 850MiB
     # Ordering only, not `condition: service_healthy`: Compose's health-gated `depends_on` is not
     # well-specified against a service running `deploy.replicas` > 1, and the real gate on whether a
     # given `web` container receives traffic is the per-container active healthcheck on `mui-web`
@@ -363,15 +366,16 @@ services:
       timeout: 3s
       retries: 3
       start_period: 10s
-    # 768m, up from 512m, which a flood filled to the last 0.1 MiB. Paired with GOMEMLIMIT above:
+    # 1g, up from 768m (2026-12-22) and 512m before that (2026-09-28); a flood filled each to the
+    # last 0.1 MiB. Paired with GOMEMLIMIT above:
     # raising either one alone reproduces a failure — the target without the ceiling as an OOM kill,
     # the ceiling without the target as the collector spiral.
     #
     # The host is overcommitted by these numbers and was before this change: the limits sum to about
-    # 4.1 GB on a 3.73 GiB box. They are ceilings, not reservations — steady use is under 1.5 GB — and
+    # 4.4 GB on a 3.73 GiB box. They are ceilings, not reservations — steady use is under 1.5 GB — and
     # `web`'s 2g is the one sized against a peak rather than a working set.
-    mem_limit: 768m
-    memswap_limit: 768m
+    mem_limit: 1g
+    memswap_limit: 1g
     restart: unless-stopped
 
   watchtower:
